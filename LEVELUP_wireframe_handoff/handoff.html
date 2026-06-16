@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>引継ぎ資料 | LEVEL UP ワイヤーフレーム</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: #eef7ee;
+        color: #1a2e1e;
+        font-family: "Noto Sans JP", sans-serif;
+        font-size: 14px;
+        line-height: 1.8;
+      }
+
+      a { color: #0d8c3c; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+
+      /* ── レイアウト ── */
+      .wrap {
+        width: 860px;
+        max-width: calc(100% - 32px);
+        margin: 0 auto;
+        padding: 40px 0 80px;
+      }
+
+      /* ── ヘッダー ── */
+      .doc-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 28px 32px;
+        background: linear-gradient(135deg, #0d5c28 0%, #0d8c3c 100%);
+        border-radius: 8px;
+        margin-bottom: 36px;
+        color: #fff;
+      }
+
+      .doc-header h1 {
+        margin: 0 0 6px;
+        font-family: Georgia, serif;
+        font-size: 26px;
+        line-height: 1.2;
+        color: #c5ff4e;
+      }
+
+      .doc-header p { margin: 0; font-size: 13px; color: rgba(255,255,255,.7); }
+
+      .doc-badge {
+        flex-shrink: 0;
+        padding: 6px 14px;
+        background: rgba(197,255,78,.2);
+        border: 1px solid #c5ff4e;
+        border-radius: 20px;
+        color: #c5ff4e;
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: .08em;
+        white-space: nowrap;
+      }
+
+      /* ── セクション ── */
+      .section {
+        background: #fff;
+        border: 1px solid #c9efd4;
+        border-radius: 8px;
+        margin-bottom: 24px;
+        overflow: hidden;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 20px;
+        background: #f4fbf5;
+        border-bottom: 1px solid #c9efd4;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 900;
+        color: #0a2e10;
+        letter-spacing: .04em;
+      }
+
+      .section-icon {
+        width: 28px;
+        height: 28px;
+        display: grid;
+        place-items: center;
+        background: #0d8c3c;
+        border-radius: 6px;
+        color: #c5ff4e;
+        font-size: 14px;
+        flex-shrink: 0;
+      }
+
+      .section-body { padding: 20px; }
+
+      /* ── ファイルリスト ── */
+      .file-list { margin: 0; padding: 0; list-style: none; }
+
+      .file-item {
+        display: grid;
+        grid-template-columns: 200px 1fr auto;
+        gap: 12px;
+        align-items: center;
+        padding: 12px 14px;
+        border-bottom: 1px solid #eaf5ec;
+        transition: background .15s;
+      }
+
+      .file-item:last-child { border-bottom: 0; }
+      .file-item:hover { background: #f8fdf8; }
+
+      .file-name {
+        font-family: "Courier New", monospace;
+        font-size: 13px;
+        font-weight: 700;
+        color: #0d5c28;
+      }
+
+      .file-desc { font-size: 13px; color: #4a5a4e; }
+
+      .file-status {
+        font-size: 11px;
+        font-weight: 900;
+        padding: 3px 10px;
+        border-radius: 20px;
+        white-space: nowrap;
+      }
+
+      .status-done { background: #d4f5e0; color: #0a5a22; }
+      .status-warn { background: #fff3cd; color: #7a5a00; }
+      .status-ref  { background: #e8e8e8; color: #555; }
+
+      /* ── TODOリスト ── */
+      .todo-list { margin: 0; padding: 0; list-style: none; }
+
+      .todo-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 14px;
+        border-bottom: 1px solid #eaf5ec;
+        cursor: pointer;
+      }
+
+      .todo-item:last-child { border-bottom: 0; }
+      .todo-item:hover { background: #f8fdf8; }
+
+      .todo-item input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #0d8c3c;
+        flex-shrink: 0;
+        margin-top: 2px;
+        cursor: pointer;
+      }
+
+      .todo-label { font-size: 13px; color: #1a2e1e; line-height: 1.6; flex: 1; }
+      .todo-label code {
+        display: inline-block;
+        padding: 1px 6px;
+        background: #f0faf2;
+        border: 1px solid #c9efd4;
+        border-radius: 3px;
+        font-family: "Courier New", monospace;
+        font-size: 12px;
+        color: #0a5a22;
+      }
+
+      .todo-tag {
+        flex-shrink: 0;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 10px;
+        margin-top: 2px;
+      }
+
+      .tag-all  { background: #e0f0e5; color: #0a5a22; }
+      .tag-page { background: #ddeeff; color: #004499; }
+      .tag-req  { background: #ffe8e8; color: #aa0000; }
+
+      /* ── デザインシステム ── */
+      .color-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .color-swatch {
+        border-radius: 6px;
+        overflow: hidden;
+        border: 1px solid #c9efd4;
+      }
+
+      .swatch-block { height: 48px; }
+
+      .swatch-info {
+        padding: 8px 10px;
+        background: #fff;
+        border-top: 1px solid #c9efd4;
+      }
+
+      .swatch-name { font-size: 11px; font-weight: 700; color: #1a2e1e; }
+      .swatch-value { font-size: 11px; font-family: "Courier New", monospace; color: #4a5a4e; }
+
+      .bp-table { width: 100%; border-collapse: collapse; }
+      .bp-table th, .bp-table td {
+        padding: 10px 12px;
+        border: 1px solid #c9efd4;
+        font-size: 13px;
+        text-align: left;
+      }
+      .bp-table th { background: #f4fbf5; font-weight: 900; color: #0a2e10; }
+      .bp-table td:first-child { font-family: "Courier New", monospace; color: #0d5c28; }
+
+      /* ── ページプレビューリンク ── */
+      .page-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 12px;
+      }
+
+      .page-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 14px 16px;
+        border: 1px solid #c9efd4;
+        border-radius: 6px;
+        background: #fff;
+        text-decoration: none;
+        color: #1a2e1e;
+        transition: border-color .2s, box-shadow .2s, transform .15s;
+      }
+
+      .page-card:hover {
+        border-color: #0d8c3c;
+        box-shadow: 0 4px 12px rgba(13,140,60,.12);
+        transform: translateY(-2px);
+        text-decoration: none;
+      }
+
+      .page-card-icon {
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, #d8f5e2, #b8edca);
+        border-radius: 6px;
+        font-size: 16px;
+      }
+
+      .page-card-name { font-size: 13px; font-weight: 900; color: #0a2e10; }
+      .page-card-file { font-size: 11px; font-family: "Courier New", monospace; color: #4a7a56; }
+
+      /* ── 注意バナー ── */
+      .notice {
+        display: flex;
+        gap: 12px;
+        padding: 14px 16px;
+        background: #fffbe6;
+        border: 1px solid #ffe88a;
+        border-radius: 6px;
+        margin-bottom: 24px;
+        font-size: 13px;
+        color: #5a4a00;
+      }
+
+      .notice-icon { font-size: 18px; flex-shrink: 0; line-height: 1.4; }
+
+      /* ── レスポンシブ ── */
+      @media (max-width: 600px) {
+        .doc-header { flex-direction: column; padding: 20px; }
+        .file-item { grid-template-columns: 1fr auto; }
+        .file-desc { display: none; }
+        .color-grid { grid-template-columns: repeat(3, 1fr); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ヘッダー -->
+      <div class="doc-header">
+        <div>
+          <h1>LEVEL UP — 引継ぎ資料</h1>
+          <p>ワイヤーフレーム完成版 · 作成日 2026-05-14 · 担当への引継ぎ用ドキュメント</p>
+        </div>
+        <div class="doc-badge">HANDOFF v1.0</div>
+      </div>
+
+      <!-- 注意バナー -->
+      <div class="notice">
+        <span class="notice-icon">⚠️</span>
+        <span>このページは引継ぎ確認用です。<strong>本番サーバーへのデプロイは不要</strong>です。技術的な詳細は <code>README.md</code> を参照してください。</span>
+      </div>
+
+      <!-- ページ一覧 -->
+      <div class="section">
+        <div class="section-head">
+          <div class="section-icon">📄</div>
+          <h2>ページ一覧 — クリックで確認</h2>
+        </div>
+        <div class="section-body">
+          <div class="page-grid">
+            <a class="page-card" href="wireframe.html">
+              <div class="page-card-icon">🏠</div>
+              <div class="page-card-name">トップページ</div>
+              <div class="page-card-file">wireframe.html</div>
+            </a>
+            <a class="page-card" href="about.html">
+              <div class="page-card-icon">ℹ️</div>
+              <div class="page-card-name">LEVEL UPとは</div>
+              <div class="page-card-file">about.html</div>
+            </a>
+            <a class="page-card" href="information.html">
+              <div class="page-card-icon">📢</div>
+              <div class="page-card-name">インフォメーション</div>
+              <div class="page-card-file">information.html</div>
+            </a>
+            <a class="page-card" href="movie.html">
+              <div class="page-card-icon">🎬</div>
+              <div class="page-card-name">ムービー</div>
+              <div class="page-card-file">movie.html</div>
+            </a>
+            <a class="page-card" href="event.html">
+              <div class="page-card-icon">⛳</div>
+              <div class="page-card-name">イベントレポート</div>
+              <div class="page-card-file">event.html</div>
+            </a>
+            <a class="page-card" href="financie.html">
+              <div class="page-card-icon">💚</div>
+              <div class="page-card-name">FiNANCiE</div>
+              <div class="page-card-file">financie.html</div>
+            </a>
+            <a class="page-card" href="contact.html">
+              <div class="page-card-icon">✉️</div>
+              <div class="page-card-name">お問い合わせ</div>
+              <div class="page-card-file">contact.html</div>
+            </a>
+            <a class="page-card" href="ec.html">
+              <div class="page-card-icon">🛒</div>
+              <div class="page-card-name">EC（参考ページ）</div>
+              <div class="page-card-file">ec.html</div>
+            </a>
+            <a class="page-card" href="member.html">
+              <div class="page-card-icon">👤</div>
+              <div class="page-card-name">会員情報</div>
+              <div class="page-card-file">member.html</div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ファイル構成 -->
+      <div class="section">
+        <div class="section-head">
+          <div class="section-icon">📁</div>
+          <h2>ファイル構成と役割</h2>
+        </div>
+        <ul class="file-list">
+          <li class="file-item">
+            <span class="file-name">wireframe.html</span>
+            <span class="file-desc">トップページ。スタイルはインラインCSS。</span>
+            <span class="file-status status-done">完了</span>
+          </li>
+          <li class="file-item">
+            <span class="file-name">about.html</span>
+            <span class="file-desc">LEVEL UPとは。コンテンツ・画像差し替え待ち。</span>
+            <span class="file-status status-done">完了</span>
+          </li>
+          <li class="file-item">
+            <span class="file-name">information.html</span>
+            <span class="file-desc">最新情報。記事の動的化を検討。</span>
+            <span class="file-status status-done">完了</span>
+          </li>
+          <li class="file-item">
+            <span class="file-name">movie.html</span>
+            <span class="file-desc">ムービー。動画埋め込み実装待ち。</span>
+            <span class="file-status status-done">完了</span>
+          </li>
+          <li class="file-item">
+            <span class="file-name">event.html</span>
+            <span class="file-desc">イベントレポート。写真ギャラリー実装を検討。</span>
+            <span class="file-status status-done">完了</span>
+          </li>
+          <li class="file-item">
+            <span class="file-name">financie.html</span>
+            <span class="file-desc">FiNANCiE。ウィジェット埋め込みを検討。</span>
+            <span class="file-status status-done">完了</span>
+          </li>
+          <li class="file-item">
+            <span class="file-name">contact.html</span>
+            <span class="file-desc">お問い合わせ。フォームサービス連携が必要。</span>
+            <span class="file-status status-warn">要対応</span>
+          </li>
+          <li class="file-item">
+            <span class="file-name">ec.html</span>
+            <span class="file-desc">ECページ（参考のみ）。ナビは外部ECへ直リンク。</span>
+            <span class="file-status status-ref">参考のみ</span>
+          </li>
+          <li class="file-item">
+            <span class="file-name">member.html</span>
+            <span class="file-desc">会員情報・会員特典ページ。コンテンツ・画像差し替え待ち。</span>
+            <span class="file-status status-done">完了</span>
+          </li>
+          <li class="file-item">
+            <span class="file-name">page.css</span>
+            <span class="file-desc">サブページ共通スタイル。wireframe.htmlは非使用。</span>
+            <span class="file-status status-done">完了</span>
+          </li>
+          <li class="file-item">
+            <span class="file-name">main.js</span>
+            <span class="file-desc">ハンバーガーメニュー制御。全ページで共通読み込み。</span>
+            <span class="file-status status-done">完了</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- TODO -->
+      <div class="section">
+        <div class="section-head">
+          <div class="section-icon">✅</div>
+          <h2>本番公開前 TODO チェックリスト</h2>
+        </div>
+        <ul class="todo-list">
+          <li class="todo-item">
+            <input type="checkbox" id="t1">
+            <label class="todo-label" for="t1">
+              全ページの <code>og:url</code> を本番ドメインのURLに書き換える<br>
+              <small style="color:#777">例: https://levelup-golf.jp/ など</small>
+            </label>
+            <span class="todo-tag tag-all">全ページ</span>
+          </li>
+          <li class="todo-item">
+            <input type="checkbox" id="t2">
+            <label class="todo-label" for="t2">
+              OGP画像（1200×630px）を用意し、<code>og:image</code> / <code>twitter:image</code> のパスを書き換える
+            </label>
+            <span class="todo-tag tag-all">全ページ</span>
+          </li>
+          <li class="todo-item">
+            <input type="checkbox" id="t3">
+            <label class="todo-label" for="t3">
+              <code>twitter:site</code> を公式Twitterアカウント（<code>@xxxx</code>）に書き換える
+            </label>
+            <span class="todo-tag tag-all">全ページ</span>
+          </li>
+          <li class="todo-item">
+            <input type="checkbox" id="t4">
+            <label class="todo-label" for="t4">
+              ECサイト仮URL <code>https://example.com/levelup-shop</code> を実際のECサイトURLに一括置換する（8ファイル）
+            </label>
+            <span class="todo-tag tag-req">必須</span>
+          </li>
+          <li class="todo-item">
+            <input type="checkbox" id="t5">
+            <label class="todo-label" for="t5">
+              <code>&lt;div class="thumb"&gt;仮置き&lt;/div&gt;</code> を実際の画像 <code>&lt;img&gt;</code> タグに差し替える
+            </label>
+            <span class="todo-tag tag-all">全ページ</span>
+          </li>
+          <li class="todo-item">
+            <input type="checkbox" id="t6">
+            <label class="todo-label" for="t6">
+              <code>contact.html</code> フォームをGoogleフォーム / フォームサービス等で実装する
+            </label>
+            <span class="todo-tag tag-req">必須</span>
+          </li>
+          <li class="todo-item">
+            <input type="checkbox" id="t7">
+            <label class="todo-label" for="t7">
+              <code>movie.html</code> に実際の動画（YouTube埋め込み等）を追加する
+            </label>
+            <span class="todo-tag tag-page">ページ個別</span>
+          </li>
+          <li class="todo-item">
+            <input type="checkbox" id="t8">
+            <label class="todo-label" for="t8">
+              ヒーローセクションを実際のビジュアル画像に差し替える（現在はCSSグラデーション）
+            </label>
+            <span class="todo-tag tag-page">ページ個別</span>
+          </li>
+          <li class="todo-item">
+            <input type="checkbox" id="t9">
+            <label class="todo-label" for="t9">
+              ファビコン（<code>favicon.ico</code>）を追加し、全ページの <code>&lt;head&gt;</code> に <code>&lt;link rel="icon"&gt;</code> を追加する
+            </label>
+            <span class="todo-tag tag-all">全ページ</span>
+          </li>
+          <li class="todo-item">
+            <input type="checkbox" id="t10">
+            <label class="todo-label" for="t10">
+              本番デプロイ後、<code>handoff.html</code> / <code>README.md</code> をサーバーから除外する
+            </label>
+            <span class="todo-tag tag-req">必須</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- デザインシステム -->
+      <div class="section">
+        <div class="section-head">
+          <div class="section-icon">🎨</div>
+          <h2>デザインシステム</h2>
+        </div>
+        <div class="section-body">
+          <p style="margin:0 0 14px;font-size:13px;color:#4a5a4e;font-weight:700;">カラーパレット</p>
+          <div class="color-grid">
+            <div class="color-swatch">
+              <div class="swatch-block" style="background:#c5ff4e;"></div>
+              <div class="swatch-info">
+                <div class="swatch-name">ロゴ / アクセント</div>
+                <div class="swatch-value">#c5ff4e</div>
+              </div>
+            </div>
+            <div class="color-swatch">
+              <div class="swatch-block" style="background:#0d8c3c;"></div>
+              <div class="swatch-info">
+                <div class="swatch-name">プライマリグリーン</div>
+                <div class="swatch-value">#0d8c3c</div>
+              </div>
+            </div>
+            <div class="color-swatch">
+              <div class="swatch-block" style="background:#0d5c28;"></div>
+              <div class="swatch-info">
+                <div class="swatch-name">ナビ（濃）</div>
+                <div class="swatch-value">#0d5c28</div>
+              </div>
+            </div>
+            <div class="color-swatch">
+              <div class="swatch-block" style="background:#0a2e10;"></div>
+              <div class="swatch-info">
+                <div class="swatch-name">フッター</div>
+                <div class="swatch-value">#0a2e10</div>
+              </div>
+            </div>
+            <div class="color-swatch">
+              <div class="swatch-block" style="background:#eef7ee; border-bottom:1px solid #c9efd4;"></div>
+              <div class="swatch-info">
+                <div class="swatch-name">ページ背景</div>
+                <div class="swatch-value">#eef7ee</div>
+              </div>
+            </div>
+            <div class="color-swatch">
+              <div class="swatch-block" style="background:#c9efd4;"></div>
+              <div class="swatch-info">
+                <div class="swatch-name">ボーダー</div>
+                <div class="swatch-value">#c9efd4</div>
+              </div>
+            </div>
+          </div>
+
+          <p style="margin:20px 0 14px;font-size:13px;color:#4a5a4e;font-weight:700;">ブレイクポイント</p>
+          <table class="bp-table">
+            <tr>
+              <th>デバイス</th>
+              <th>幅</th>
+              <th>ナビ</th>
+              <th>レイアウト</th>
+            </tr>
+            <tr>
+              <td>デスクトップ</td>
+              <td>901px〜</td>
+              <td>横並び（flex）</td>
+              <td>2カラム</td>
+            </tr>
+            <tr>
+              <td>タブレット</td>
+              <td>≤ 900px</td>
+              <td>2列グリッド</td>
+              <td>1カラム</td>
+            </tr>
+            <tr>
+              <td>スマートフォン</td>
+              <td>≤ 600px</td>
+              <td>ハンバーガー</td>
+              <td>1カラム（フル幅）</td>
+            </tr>
+          </table>
+
+          <p style="margin:20px 0 10px;font-size:13px;color:#4a5a4e;font-weight:700;">フォント</p>
+          <div style="display:flex;gap:20px;flex-wrap:wrap;">
+            <div style="padding:14px 18px;border:1px solid #c9efd4;border-radius:6px;background:#f4fbf5;">
+              <div style="font-size:11px;color:#4a7a56;margin-bottom:4px;">本文・UI</div>
+              <div style="font-family:'Noto Sans JP',sans-serif;font-size:18px;font-weight:700;color:#0a2e10;">Noto Sans JP</div>
+              <div style="font-size:11px;font-family:monospace;color:#777;margin-top:4px;">Google Fonts · 400/700/900</div>
+            </div>
+            <div style="padding:14px 18px;border:1px solid #c9efd4;border-radius:6px;background:#f4fbf5;">
+              <div style="font-size:11px;color:#4a7a56;margin-bottom:4px;">ロゴ・ヒーロー見出し</div>
+              <div style="font-family:Georgia,serif;font-size:18px;font-weight:900;color:#0a2e10;">Georgia</div>
+              <div style="font-size:11px;font-family:monospace;color:#777;margin-top:4px;">システムフォント · serif</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 技術メモ -->
+      <div class="section">
+        <div class="section-head">
+          <div class="section-icon">🔧</div>
+          <h2>技術メモ</h2>
+        </div>
+        <div class="section-body" style="display:flex;flex-direction:column;gap:14px;">
+          <div style="padding:14px;background:#f4fbf5;border-left:4px solid #0d8c3c;border-radius:0 6px 6px 0;font-size:13px;">
+            <strong>wireframe.html と page.css の二重管理</strong><br>
+            トップページ（wireframe.html）はスタイルをインラインで持ちます。デザイン変更時はインラインCSSと page.css の<strong>両方</strong>を更新してください。
+          </div>
+          <div style="padding:14px;background:#f4fbf5;border-left:4px solid #0d8c3c;border-radius:0 6px 6px 0;font-size:13px;">
+            <strong>ECサイトリンクは外部URL</strong><br>
+            ナビ・サイドバー・フッターナビの「ECサイト」リンクはすべて外部ECサイトへの直リンクです（<code>target="_blank"</code>）。実URLが決まったら全ファイルで一括置換してください。
+          </div>
+          <div style="padding:14px;background:#f4fbf5;border-left:4px solid #0d8c3c;border-radius:0 6px 6px 0;font-size:13px;">
+            <strong>ハンバーガーメニュー（main.js）</strong><br>
+            <code>.global-nav</code> に <code>.open</code> クラスをトグルして、<code>max-height</code> アニメーションでメニューを開閉します。ナビ外タップで自動クローズする処理も含みます。
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <script>
+      // チェック状態をlocalStorageに保存
+      document.querySelectorAll('.todo-item input[type="checkbox"]').forEach(function(cb) {
+        var key = 'todo-' + cb.id;
+        if (localStorage.getItem(key) === 'true') {
+          cb.checked = true;
+          cb.closest('.todo-item').style.opacity = '.45';
+        }
+        cb.addEventListener('change', function() {
+          localStorage.setItem(key, this.checked);
+          this.closest('.todo-item').style.opacity = this.checked ? '.45' : '1';
+        });
+      });
+    </script>
+  </body>
+</html>

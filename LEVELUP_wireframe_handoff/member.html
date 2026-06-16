@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>会員情報 | LEVEL UP</title>
+    <meta name="description" content="LEVEL UP NFT会員権の詳細・特典をご紹介します。">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="LEVEL UP">
+    <meta property="og:title" content="会員情報 | LEVEL UP">
+    <meta property="og:description" content="LEVEL UP NFT会員権の詳細・特典をご紹介します。">
+    <meta property="og:url" content="https://example.com/member/">
+    <meta property="og:image" content="https://example.com/ogp.jpg">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@levelup_golf">
+    <meta name="twitter:title" content="会員情報 | LEVEL UP">
+    <meta name="twitter:description" content="LEVEL UP NFT会員権の詳細・特典をご紹介します。">
+    <meta name="twitter:image" content="https://example.com/ogp.jpg">
+    <link rel="stylesheet" href="page.css">
+    <style>
+      /* ── メインビジュアル（画像＋スペック横並び） ── */
+      .member-hero {
+        display: flex;
+        gap: 28px;
+        align-items: flex-start;
+        margin-bottom: 28px;
+      }
+
+      .member-hero-img {
+        flex-shrink: 0;
+        width: 280px;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(34,90,60,.2);
+      }
+
+      .member-hero-img img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      /* スペックグリッド */
+      .spec-grid {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .spec-card {
+        background: #fff;
+        border: 1px solid #c9efd4;
+        border-radius: 8px;
+        padding: 14px 16px;
+        text-align: center;
+      }
+
+      .spec-card .spec-label {
+        display: block;
+        font-size: 11px;
+        color: #4a7a56;
+        font-weight: 700;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+
+      .spec-card .spec-value {
+        display: block;
+        font-size: 20px;
+        font-weight: 900;
+        color: #0a2e10;
+        line-height: 1.2;
+      }
+
+      .spec-card .spec-note {
+        display: block;
+        font-size: 11px;
+        color: #4a5a4e;
+        margin-top: 3px;
+      }
+
+      /* 上場情報カード（全幅） */
+      .spec-card.full {
+        grid-column: 1 / -1;
+        background: linear-gradient(135deg, #225a3c 0%, #0d5c28 100%);
+        border-color: transparent;
+      }
+
+      .spec-card.full .spec-label { color: rgba(255,255,255,.7); }
+      .spec-card.full .spec-value { color: #c5ff4e; font-size: 17px; }
+      .spec-card.full .spec-note  { color: rgba(255,255,255,.7); }
+
+      /* ── 会員特典セクション ── */
+      .benefits-title {
+        margin: 0 0 14px;
+        padding: 10px 14px;
+        border-left: 5px solid #225a3c;
+        border-bottom: 1px solid #c9efd4;
+        background: #f4fbf5;
+        color: #0a2e10;
+        font-size: 16px;
+        font-weight: 900;
+        letter-spacing: .04em;
+        border-radius: 0 3px 0 0;
+      }
+
+      .benefits-list {
+        list-style: none;
+        margin: 0 0 28px;
+        padding: 0;
+        border: 1px solid #c9efd4;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .benefits-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 16px;
+        border-bottom: 1px solid #eaf5ec;
+        font-size: 13px;
+        color: #1a2e1e;
+        line-height: 1.7;
+      }
+
+      .benefits-list li:last-child { border-bottom: none; }
+
+      .benefit-icon {
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        background: #225a3c;
+        color: #c5ff4e;
+        font-size: 12px;
+        font-weight: 900;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 1px;
+      }
+
+      .benefit-text strong {
+        display: block;
+        font-weight: 700;
+        color: #0a2e10;
+        margin-bottom: 2px;
+      }
+
+      /* ── CTAボタン ── */
+      .member-cta-wrap {
+        text-align: center;
+        padding: 24px 0 0;
+      }
+
+      .member-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 40px;
+        background: #225a3c;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 900;
+        border-radius: 50px;
+        letter-spacing: .06em;
+        transition: background .2s, transform .2s, box-shadow .2s;
+        box-shadow: 0 4px 16px rgba(34,90,60,.3);
+      }
+
+      .member-cta:hover {
+        background: #1a4530;
+        color: #fff;
+        text-decoration: none;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(34,90,60,.4);
+      }
+
+      @media (max-width: 700px) {
+        .member-hero { flex-direction: column; }
+        .member-hero-img { width: 100%; }
+        .spec-grid { grid-template-columns: 1fr 1fr; }
+        .member-cta { font-size: 14px; padding: 14px 28px; }
+      }
+
+      @media (max-width: 420px) {
+        .spec-grid { grid-template-columns: 1fr; }
+        .spec-card.full { grid-column: 1; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="logo-area">
+          <a class="logo" href="wireframe.html">
+            <img src="../image/Level Up_logo横0330_1_1.png" alt="LEVEL UP">
+          </a>
+          <p class="header-info">放送のプロが仕掛ける<br>ユーザー参加型ゴルフメディア</p>
+        </div>
+        <nav class="global-nav" aria-label="グローバルナビゲーション">
+          <button class="nav-toggle" aria-expanded="false" aria-controls="global-nav-list" aria-label="メニューを開く">
+            <span class="nav-toggle-icon"><span></span><span></span><span></span></span>
+            <span class="nav-toggle-label">MENU</span>
+          </button>
+          <ul id="global-nav-list">
+            <li><a href="about.html">About</a></li>
+            <li><a href="information.html">Information</a></li>
+            <li><a href="movie.html">Movie</a></li>
+            <li><a href="event.html">Event Report</a></li>
+            <li><a href="join.html">JOIN</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main class="content single">
+        <section class="main-column">
+          <h1 class="section-title">会員情報（NFT会員権）</h1>
+
+          <!-- メインビジュアル＋スペック -->
+          <div class="member-hero">
+
+            <!-- 左：NFTイメージ -->
+            <div class="member-hero-img">
+              <img src="../image/NFTイメージ.png" alt="LEVEL UP NFT会員権">
+            </div>
+
+            <!-- 右：スペック -->
+            <div class="spec-grid">
+              <div class="spec-card">
+                <span class="spec-label">発行総数</span>
+                <span class="spec-value">30,000<small style="font-size:13px;font-weight:700;">枚</small></span>
+              </div>
+              <div class="spec-card">
+                <span class="spec-label">販売価格</span>
+                <span class="spec-value">500〜5,000</span>
+                <span class="spec-note">USDT（フェーズ毎に変動）</span>
+              </div>
+              <div class="spec-card">
+                <span class="spec-label">配布用トークン</span>
+                <span class="spec-value">100億<small style="font-size:13px;font-weight:700;">枚</small></span>
+              </div>
+              <div class="spec-card">
+                <span class="spec-label">初期流動性</span>
+                <span class="spec-value">10%</span>
+                <span class="spec-note">0.06 USD〜</span>
+              </div>
+              <div class="spec-card full">
+                <span class="spec-label">上場・目標価格</span>
+                <span class="spec-value">今夏上場予定 ／ 配布開始前に 0.3 USD 目標</span>
+                <span class="spec-note">1年後より3年間、毎月約2.77%ずつ定期配布</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 会員特典 -->
+          <h2 class="benefits-title">NFT会員権 保有者特典</h2>
+          <ul class="benefits-list">
+            <li>
+              <span class="benefit-icon">1</span>
+              <span class="benefit-text">
+                <strong>大規模大会への参加権利</strong>
+                宮崎のような大〜中規模大会への参加権利。10口以上のホルダーは年3回まで利用可能。
+              </span>
+            </li>
+            <li>
+              <span class="benefit-icon">2</span>
+              <span class="benefit-text">
+                <strong>プロデュース企画・イベント参加</strong>
+                金森直哉氏・片山晋呉プロデュースの企画やイベントへの参加権利。
+              </span>
+            </li>
+            <li>
+              <span class="benefit-icon">3</span>
+              <span class="benefit-text">
+                <strong>プロキャディ同伴イベント割引券</strong>
+                プロキャディと一緒にラウンドするなど、特別イベントへのディスカウント参加券。
+              </span>
+            </li>
+            <li>
+              <span class="benefit-icon">4</span>
+              <span class="benefit-text">
+                <strong>トークン定期配布（キャピタルゲイン）</strong>
+                保有開始から1年後より、3年間にわたり毎月約2.77%ずつトークンを定期配布。後に売買も可能。
+              </span>
+            </li>
+          </ul>
+
+          <!-- NFTプラットフォームへのCTA -->
+          <div class="member-cta-wrap">
+            <a class="member-cta" href="https://levelupgolftoken.com/" target="_blank" rel="noopener noreferrer">
+              NFT購入プラットフォームへ →
+            </a>
+          </div>
+
+        </section>
+      </main>
+
+      <nav class="footer-nav" aria-label="フッターナビゲーション">
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="information.html">Information</a></li>
+          <li><a href="movie.html">Movie</a></li>
+          <li><a href="event.html">Event Report</a></li>
+          <li><a href="join.html">JOIN</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <footer>LEVEL UP Copyright 2026</footer>
+    </div>
+    <script src="main.js"></script>
+  </body>
+</html>

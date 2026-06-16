@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ECサイト 近日公開 | LEVEL UP</title>
+    <meta name="description" content="LEVEL UPオリジナルグッズのECサイトは近日公開予定です。">
+    <link rel="stylesheet" href="page.css">
+    <style>
+      /* ── 準備中ヒーロー ── */
+      .ec-hero {
+        position: relative;
+        overflow: hidden;
+        border-radius: 8px;
+        margin-bottom: 32px;
+      }
+
+      .ec-hero img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .ec-hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          rgba(0,0,0,0) 20%,
+          rgba(10,46,16,.7) 100%
+        );
+      }
+
+      /* ── 準備中カード ── */
+      .ec-card {
+        text-align: center;
+        padding: 40px 24px 44px;
+        background: linear-gradient(135deg, #f4fbf5 0%, #e8f5eb 100%);
+        border: 1px solid #c9efd4;
+        border-radius: 10px;
+      }
+
+      .ec-badge {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        color: #fff;
+        background: #225a3c;
+        letter-spacing: .1em;
+        padding: 4px 14px;
+        border-radius: 20px;
+        margin-bottom: 20px;
+      }
+
+      .ec-title {
+        font-size: 24px;
+        font-weight: 900;
+        color: #0a2e10;
+        line-height: 1.6;
+        margin: 0 0 12px;
+        letter-spacing: .04em;
+      }
+
+      .ec-title span {
+        color: #225a3c;
+      }
+
+      .ec-desc {
+        font-size: 14px;
+        color: #4a5a4e;
+        margin: 0 0 32px;
+        line-height: 1.8;
+      }
+
+      .ec-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 32px;
+        background: #225a3c;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 700;
+        border-radius: 50px;
+        letter-spacing: .04em;
+        transition: background .2s, transform .2s, box-shadow .2s;
+        box-shadow: 0 4px 16px rgba(34,90,60,.3);
+      }
+
+      .ec-cta:hover {
+        background: #1a4530;
+        color: #fff;
+        text-decoration: none;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(34,90,60,.4);
+      }
+
+      @media (max-width: 600px) {
+        .ec-card { padding: 28px 16px 32px; }
+        .ec-title { font-size: 20px; }
+        .ec-cta { font-size: 14px; padding: 12px 24px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="logo-area">
+          <a class="logo" href="wireframe.html">
+            <img src="../image/Level Up_logo横0330_1_1.png" alt="LEVEL UP">
+          </a>
+          <p class="header-info">放送のプロが仕掛ける<br>ユーザー参加型ゴルフメディア</p>
+        </div>
+        <nav class="global-nav" aria-label="グローバルナビゲーション">
+          <button class="nav-toggle" aria-expanded="false" aria-controls="global-nav-list" aria-label="メニューを開く">
+            <span class="nav-toggle-icon"><span></span><span></span><span></span></span>
+            <span class="nav-toggle-label">MENU</span>
+          </button>
+          <ul id="global-nav-list">
+            <li><a href="about.html">About</a></li>
+            <li><a href="information.html">Information</a></li>
+            <li><a href="movie.html">Movie</a></li>
+            <li><a href="event.html">Event Report</a></li>
+            <li><a href="join.html">JOIN</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main class="content single">
+        <section class="main-column">
+          <h1 class="section-title">ECサイト</h1>
+
+          <!-- 準備中カード -->
+          <div class="ec-card">
+            <span class="ec-badge">COMING SOON</span>
+            <h2 class="ec-title">
+              <span>LEVEL UP</span> オリジナルグッズ<br>近日公開予定！
+            </h2>
+            <p class="ec-desc">
+              LEVEL UPオリジナルのゴルフグッズを近日公開予定です。<br>
+              公開をお楽しみに！
+            </p>
+            <a class="ec-cta" href="contact.html">
+              最新情報のお問い合わせはこちら →
+            </a>
+          </div>
+
+        </section>
+      </main>
+
+      <nav class="footer-nav" aria-label="フッターナビゲーション">
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="information.html">Information</a></li>
+          <li><a href="movie.html">Movie</a></li>
+          <li><a href="event.html">Event Report</a></li>
+          <li><a href="join.html">JOIN</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <footer>LEVEL UP Copyright 2026</footer>
+    </div>
+    <script src="main.js"></script>
+  </body>
+</html>

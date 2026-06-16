@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ムービー | LEVEL UP</title>
+    <meta name="description" content="ツアープロの想い、イベントの裏側、レッスン企画などを映像で紹介。LEVEL UPのムービーページです。">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="LEVEL UP">
+    <meta property="og:title" content="ムービー | LEVEL UP">
+    <meta property="og:description" content="ツアープロの想い、イベントの裏側、レッスン企画などを映像で紹介。LEVEL UPのムービーページです。">
+    <meta property="og:url" content="https://example.com/movie/"><!-- TODO: 本番URLに変更 -->
+    <meta property="og:image" content="https://example.com/ogp.jpg"><!-- TODO: OGP画像パスに変更 -->
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@levelup_golf"><!-- TODO: 公式アカウントに変更 -->
+    <meta name="twitter:title" content="ムービー | LEVEL UP">
+    <meta name="twitter:description" content="ツアープロの想い、イベントの裏側、レッスン企画などを映像で紹介。">
+    <meta name="twitter:image" content="https://example.com/ogp.jpg"><!-- TODO: OGP画像パスに変更 -->
+    <link rel="stylesheet" href="page.css">
+    <style>
+      /* ── スクロール連動アニメーション ── */
+      .anim {
+        opacity: 0;
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+      .anim.from-up { transform: translateY(30px); }
+      .anim.visible { opacity: 1; transform: translate(0, 0); }
+
+      /* ══════════════════════════════
+         1. MOVIEヒーロー
+         ══════════════════════════════ */
+      .mv-hero {
+        position: relative;
+        width: 100%;
+        height: clamp(173px, 20vw, 240px);
+        overflow: hidden;
+      }
+      .mv-hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 55%;
+        display: block;
+      }
+      .mv-hero::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(8, 38, 14, .62);
+      }
+      .mv-hero-content {
+        position: absolute;
+        left: 0; right: 0; bottom: 0;
+        z-index: 1;
+        padding: clamp(20px, 4vw, 40px) clamp(20px, 6vw, 80px);
+      }
+      .mv-hero-title {
+        font-size: clamp(22px, 3.6vw, 36px);
+        font-weight: 900;
+        color: #fff;
+        letter-spacing: .02em;
+        line-height: 1.4;
+        margin: 0 0 8px;
+        text-shadow: 0 2px 16px rgba(0,0,0,.4);
+      }
+      .mv-hero-sub {
+        font-size: clamp(12px, 1.2vw, 15px);
+        color: rgba(255,255,255,.85);
+        line-height: 1.8;
+        margin: 0;
+      }
+      @media (max-width: 600px) {
+        .mv-hero { height: clamp(147px, 37vw, 187px); }
+      }
+
+      /* ══════════════════════════════
+         2. Official YouTube 導線
+         ══════════════════════════════ */
+      .yt-promo {
+        text-align: center;
+        margin: clamp(28px, 4vw, 48px) 0 clamp(48px, 6vw, 80px);
+      }
+      .yt-promo img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 0 auto clamp(16px, 2.5vw, 28px);
+      }
+      .yt-promo-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 36px;
+        background: #225a3c;
+        color: #fff;
+        font-size: clamp(13px, 1.1vw, 15px);
+        font-weight: 900;
+        letter-spacing: .04em;
+        border-radius: 50px;
+        transition: background .2s, transform .15s, box-shadow .2s;
+        box-shadow: 0 4px 16px rgba(34,90,60,.3);
+      }
+      .yt-promo-btn:hover {
+        background: #1a4530;
+        color: #fff;
+        text-decoration: none;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(34,90,60,.4);
+      }
+
+      /* ══════════════════════════════
+         セクション見出し
+         ══════════════════════════════ */
+      .mv-section-head {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        margin: 0 0 clamp(16px, 2.5vw, 24px);
+      }
+      .mv-eyebrow {
+        font-size: clamp(10px, 1vw, 12px);
+        font-weight: 700;
+        letter-spacing: .28em;
+        color: #4a8a5e;
+        text-transform: uppercase;
+      }
+      .mv-section-head h2 {
+        font-size: clamp(18px, 2.2vw, 26px);
+        font-weight: 900;
+        color: #0a2e10;
+        margin: 0;
+      }
+
+      /* ══════════════════════════════
+         ゴルフボール再生アイコン / 軌道ライン
+         ══════════════════════════════ */
+      .mv-play-ball {
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        width: 64px; height: 64px;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 24% 22%, rgba(0,0,0,.10) 0 2.2px, transparent 2.2px),
+          radial-gradient(circle at 44% 18%, rgba(0,0,0,.10) 0 2.2px, transparent 2.2px),
+          radial-gradient(circle at 64% 24%, rgba(0,0,0,.10) 0 2.2px, transparent 2.2px),
+          radial-gradient(circle at 80% 40%, rgba(0,0,0,.10) 0 2.2px, transparent 2.2px),
+          radial-gradient(circle at 30% 40%, rgba(0,0,0,.10) 0 2.2px, transparent 2.2px),
+          radial-gradient(circle at 52% 42%, rgba(0,0,0,.10) 0 2.2px, transparent 2.2px),
+          radial-gradient(circle at 74% 58%, rgba(0,0,0,.10) 0 2.2px, transparent 2.2px),
+          radial-gradient(circle at 20% 58%, rgba(0,0,0,.10) 0 2.2px, transparent 2.2px),
+          radial-gradient(circle at 42% 60%, rgba(0,0,0,.10) 0 2.2px, transparent 2.2px),
+          radial-gradient(circle at 62% 76%, rgba(0,0,0,.10) 0 2.2px, transparent 2.2px),
+          radial-gradient(circle at 34% 78%, rgba(0,0,0,.10) 0 2.2px, transparent 2.2px),
+          radial-gradient(circle at 50% 92%, rgba(0,0,0,.10) 0 2.2px, transparent 2.2px),
+          radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 55%),
+          radial-gradient(circle at 68% 78%, rgba(0,0,0,.08) 0%, rgba(0,0,0,0) 60%),
+          #fdfdfd;
+        box-shadow: 0 8px 22px rgba(0,0,0,.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform .25s;
+      }
+      .mv-play-ball::after {
+        content: '';
+        width: 0; height: 0;
+        border-style: solid;
+        border-width: 9px 0 9px 16px;
+        border-color: transparent transparent transparent #225a3c;
+        margin-left: 3px;
+      }
+      .mv-play-ball.large { width: 88px; height: 88px; }
+      .mv-play-ball.large::after { border-width: 13px 0 13px 23px; }
+
+      /* ══════════════════════════════
+         3. Featured Movie
+         ══════════════════════════════ */
+      .mv-featured {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: clamp(24px, 3vw, 40px);
+        background: #f4fbf5;
+        border: 1px solid #dcefe2;
+        border-radius: 16px;
+        overflow: hidden;
+        margin-bottom: clamp(48px, 6vw, 80px);
+      }
+      .mv-featured-thumb {
+        position: relative;
+        display: block;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+      }
+      .mv-featured-thumb img {
+        width: 100%; height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform .4s;
+      }
+      .mv-featured-thumb:hover img { transform: scale(1.05); }
+      .mv-featured-thumb:hover .mv-play-ball { transform: translate(-50%, -50%) scale(1.08); }
+      .mv-featured-body {
+        padding: clamp(16px, 3vw, 40px) clamp(20px, 3vw, 40px) clamp(24px, 3vw, 40px) 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .mv-featured-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .18em;
+        color: #225a3c;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+      .mv-featured-body h3 {
+        font-size: clamp(18px, 2.4vw, 28px);
+        font-weight: 900;
+        color: #0a2e10;
+        margin: 0 0 14px;
+        line-height: 1.5;
+      }
+      .mv-featured-body p {
+        font-size: clamp(13px, 1.1vw, 15px);
+        color: #4a5a4e;
+        line-height: 1.9;
+        margin: 0 0 24px;
+      }
+      @media (max-width: 900px) {
+        .mv-featured { grid-template-columns: 1fr; }
+        .mv-featured-body { padding: 4px clamp(20px, 4vw, 32px) clamp(24px, 4vw, 32px); }
+      }
+
+      /* ══════════════════════════════
+         4. Movie Archive
+         ══════════════════════════════ */
+      .mv-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: clamp(20px, 2.5vw, 32px);
+      }
+      .mv-card {
+        background: #fff;
+        border: 1px solid #e4f1e8;
+        border-radius: 14px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: transform .2s, box-shadow .2s;
+      }
+      .mv-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 28px rgba(34,90,60,.14);
+      }
+      .mv-card-thumb {
+        position: relative;
+        display: block;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+      }
+      .mv-card-thumb img {
+        width: 100%; height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform .4s;
+      }
+      .mv-card:hover .mv-card-thumb img { transform: scale(1.06); }
+      .mv-card:hover .mv-play-ball { transform: translate(-50%, -50%) scale(1.08); }
+      .mv-card-hole {
+        position: absolute;
+        top: 10px; left: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 44px; height: 44px;
+        border-radius: 50%;
+        background: rgba(8,30,12,.78);
+        color: #fff;
+        line-height: 1.2;
+      }
+      .mv-card-hole svg { width: 9px; height: 9px; margin-bottom: 1px; }
+      .mv-card-hole-label {
+        font-size: 7px;
+        font-weight: 700;
+        letter-spacing: .14em;
+        color: #c5ff4e;
+      }
+      .mv-card-hole-num { font-size: 12px; font-weight: 900; }
+      .mv-card-body {
+        padding: 18px 20px 22px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .mv-card-cat {
+        display: inline-block;
+        align-self: flex-start;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .12em;
+        color: #225a3c;
+        background: #eafaf0;
+        padding: 3px 12px;
+        border-radius: 20px;
+        margin-bottom: 10px;
+      }
+      .mv-card-body h3 {
+        font-size: clamp(14px, 1.4vw, 17px);
+        font-weight: 900;
+        color: #0a2e10;
+        margin: 0 0 8px;
+        line-height: 1.6;
+      }
+      .mv-card-body p {
+        font-size: clamp(12px, 1.05vw, 13px);
+        color: #4a5a4e;
+        line-height: 1.8;
+        margin: 0 0 16px;
+        flex: 1;
+      }
+      @media (max-width: 1024px) {
+        .mv-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 640px) {
+        .mv-grid { grid-template-columns: 1fr; }
+      }
+
+      /* ── 共通ボタン ── */
+      .mv-btn {
+        display: inline-flex;
+        align-self: flex-start;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 28px;
+        border: 1px solid #225a3c;
+        border-radius: 50px;
+        color: #225a3c;
+        font-size: clamp(12px, 1vw, 14px);
+        font-weight: 700;
+        letter-spacing: .04em;
+        transition: background .2s, color .2s, transform .15s;
+      }
+      .mv-btn::after { content: '→'; transition: transform .2s; }
+      .mv-btn:hover {
+        background: #225a3c;
+        color: #fff;
+        text-decoration: none;
+        transform: translateY(-2px);
+      }
+      .mv-btn:hover::after { transform: translateX(3px); }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="logo-area">
+          <a class="logo" href="wireframe.html">
+            <img src="../image/Level Up_logo横0330_1_1.png" alt="LEVEL UP">
+          </a>
+          <p class="header-info">放送のプロが仕掛ける<br>ユーザー参加型ゴルフメディア</p>
+        </div>
+        <nav class="global-nav" aria-label="グローバルナビゲーション">
+          <button class="nav-toggle" aria-expanded="false" aria-controls="global-nav-list" aria-label="メニューを開く">
+            <span class="nav-toggle-icon"><span></span><span></span><span></span></span>
+            <span class="nav-toggle-label">MENU</span>
+          </button>
+          <ul id="global-nav-list">
+            <li><a href="about.html">About</a></li>
+            <li><a href="information.html">Information</a></li>
+            <li><a href="movie.html">Movie</a></li>
+            <li><a href="event.html">Event Report</a></li>
+            <li><a href="join.html">JOIN</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <!-- ── 1. MOVIEヒーロー ── -->
+      <section class="mv-hero">
+        <img src="../image/ドローン撮影風.png" alt="">
+        <div class="mv-hero-content">
+          <h1 class="mv-hero-title">MOVIE</h1>
+          <p class="mv-hero-sub">プロの想いも、イベントの熱量も、映像で届ける。</p>
+        </div>
+      </section>
+
+      <main class="content single">
+        <section class="main-column">
+
+          <!-- ── 2. Official YouTubeバナー ── -->
+          <div class="yt-promo anim from-up">
+            <img src="../image/YouTube導線.png" alt="LEVEL UP Official YouTube">
+            <a class="yt-promo-btn" href="https://youtube.com/@levelup8462?si=4iqj2Df2gPxV-1Xo" target="_blank" rel="noopener noreferrer">チャンネルはこちら</a>
+          </div>
+
+          <!-- ── 3. Featured Movie ── -->
+          <div class="mv-section-head anim from-up">
+            <span class="mv-eyebrow">Featured Movie</span>
+            <h2>注目動画</h2>
+          </div>
+          <article class="mv-featured anim from-up">
+            <a class="mv-featured-thumb" href="https://youtu.be/Wqv_5qRqZ-I?si=hHBKnEvKUIl6H462" target="_blank" rel="noopener noreferrer">
+              <img src="https://img.youtube.com/vi/Wqv_5qRqZ-I/maxresdefault.jpg" alt="プロの想いを映像で伝える">
+              <div class="mv-play-ball large"></div>
+            </a>
+            <div class="mv-featured-body">
+              <span class="mv-featured-tag">Documentary</span>
+              <h3>プロの想いを映像で伝える</h3>
+              <p>ツアープロの試合にかける想いや、企画の裏側に密着したドキュメンタリー映像です。</p>
+              <a class="mv-btn" href="https://youtu.be/Wqv_5qRqZ-I?si=hHBKnEvKUIl6H462" target="_blank" rel="noopener noreferrer">ムービーを見る</a>
+            </div>
+          </article>
+
+          <!-- ── 4. Movie Archive ── -->
+          <div class="mv-section-head anim from-up">
+            <span class="mv-eyebrow">Movie Archive</span>
+            <h2>動画一覧</h2>
+          </div>
+          <div class="mv-grid">
+
+            <article class="mv-card anim from-up">
+              <a class="mv-card-thumb" href="https://www.youtube.com/live/CmstYDCtVYU?si=WE8N7whdUmXVrpxO" target="_blank" rel="noopener noreferrer">
+                <img src="https://img.youtube.com/vi/CmstYDCtVYU/maxresdefault.jpg" alt="LEVEL UP LIVE">
+                <div class="mv-play-ball"></div>
+                <div class="mv-card-hole">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6 21V3" stroke="#c5ff4e" stroke-width="2" stroke-linecap="round"/><path d="M6 4l11 3-11 3z" fill="#c5ff4e"/></svg>
+                  <span class="mv-card-hole-label">HOLE</span>
+                  <span class="mv-card-hole-num">01</span>
+                </div>
+              </a>
+              <div class="mv-card-body">
+                <span class="mv-card-cat">LIVE</span>
+                <h3>LEVEL UP LIVE</h3>
+                <p>LEVEL UP公式チャンネルによるライブ配信です。</p>
+                <a class="mv-btn" href="https://www.youtube.com/live/CmstYDCtVYU?si=WE8N7whdUmXVrpxO" target="_blank" rel="noopener noreferrer">ムービーを見る</a>
+              </div>
+            </article>
+
+            <article class="mv-card anim from-up">
+              <a class="mv-card-thumb" href="https://youtu.be/0Aimra41pUw?si=WkCmkN6BQldwnq9R" target="_blank" rel="noopener noreferrer">
+                <img src="https://img.youtube.com/vi/0Aimra41pUw/maxresdefault.jpg" alt="イベントダイジェスト">
+                <div class="mv-play-ball"></div>
+                <div class="mv-card-hole">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6 21V3" stroke="#c5ff4e" stroke-width="2" stroke-linecap="round"/><path d="M6 4l11 3-11 3z" fill="#c5ff4e"/></svg>
+                  <span class="mv-card-hole-label">HOLE</span>
+                  <span class="mv-card-hole-num">02</span>
+                </div>
+              </a>
+              <div class="mv-card-body">
+                <span class="mv-card-cat">EVENT</span>
+                <h3>イベントダイジェスト</h3>
+                <p>ゴルフコンペやファン交流イベントの様子を映像でお届けします。</p>
+                <a class="mv-btn" href="https://youtu.be/0Aimra41pUw?si=WkCmkN6BQldwnq9R" target="_blank" rel="noopener noreferrer">ムービーを見る</a>
+              </div>
+            </article>
+
+          </div>
+        </section>
+      </main>
+
+      <nav class="footer-nav" aria-label="フッターナビゲーション">
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="information.html">Information</a></li>
+          <li><a href="movie.html">Movie</a></li>
+          <li><a href="event.html">Event Report</a></li>
+          <li><a href="financie.html">FiNANCiE</a></li>
+          <li><a href="ec.html">EC SITE</a></li>
+          <li><a href="member.html">Online Membership</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <footer>LEVEL UP Copyright 2026</footer>
+    </div>
+    <script src="main.js"></script>
+    <script>
+      // スクロール連動アニメーション
+      (function () {
+        var targets = document.querySelectorAll('.anim');
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        targets.forEach(function (el) { observer.observe(el); });
+      })();
+    </script>
+  </body>
+</html>

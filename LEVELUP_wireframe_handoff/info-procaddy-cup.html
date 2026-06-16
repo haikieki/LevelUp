@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>第一回プロキャディコンペ | Information | LEVEL UP</title>
+    <meta name="description" content="プロキャディと一緒に、最高のゴルフ体験を。一緒にレベルアップしよう！第一回プロキャディコンペの開催情報をお届けします。">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="LEVEL UP">
+    <meta property="og:title" content="第一回プロキャディコンペ | LEVEL UP">
+    <meta property="og:description" content="プロキャディと一緒に、最高のゴルフ体験を。一緒にレベルアップしよう！">
+    <meta property="og:url" content="https://example.com/information/procaddy-cup/"><!-- TODO: 本番URLに変更 -->
+    <meta property="og:image" content="https://example.com/ogp.jpg"><!-- TODO: OGP画像パスに変更 -->
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@levelup_golf"><!-- TODO: 公式アカウントに変更 -->
+    <meta name="twitter:title" content="第一回プロキャディコンペ | LEVEL UP">
+    <meta name="twitter:description" content="プロキャディと一緒に、最高のゴルフ体験を。一緒にレベルアップしよう！">
+    <meta name="twitter:image" content="https://example.com/ogp.jpg"><!-- TODO: OGP画像パスに変更 -->
+    <link rel="stylesheet" href="page.css">
+    <style>
+      /* ── スクロール連動アニメーション ── */
+      .anim {
+        opacity: 0;
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+      .anim.from-up { transform: translateY(30px); }
+      .anim.visible { opacity: 1; transform: translate(0, 0); }
+
+      /* ── 記事詳細：サムネイル（ポスター比率のまま表示） ── */
+      .detail-hero {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        background: #f4fbf5;
+        padding: clamp(20px, 4vw, 40px) 0;
+      }
+      .detail-hero img {
+        width: auto;
+        max-width: min(100%, 380px);
+        height: auto;
+        max-height: 70vh;
+        display: block;
+        border-radius: 4px;
+        box-shadow: 0 4px 24px rgba(0,0,0,.08);
+      }
+
+      /* ── 記事詳細：本文 ── */
+      .detail-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin-bottom: 16px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #4a7a56;
+        letter-spacing: .04em;
+      }
+      .detail-meta { margin-bottom: 20px; }
+      .detail-date {
+        display: block;
+        font-size: 13px;
+        color: #4a7a56;
+        letter-spacing: .06em;
+        margin-bottom: 8px;
+        font-weight: 700;
+      }
+      .detail-meta h1 {
+        font-size: clamp(20px, 3vw, 30px);
+        font-weight: 900;
+        color: #0a2e10;
+        margin: 0;
+        line-height: 1.5;
+      }
+      .detail-body { max-width: 720px; }
+      .detail-body p {
+        font-size: 14px;
+        color: #4a5a4e;
+        line-height: 2;
+        margin: 0 0 16px;
+      }
+      .detail-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 8px;
+        padding: 12px 28px;
+        background: #225a3c;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: .04em;
+        border-radius: 50px;
+        transition: background .2s, transform .15s;
+      }
+      .detail-cta::after { content: '→'; transition: transform .2s; }
+      .detail-cta:hover {
+        background: #1a4530;
+        color: #fff;
+        text-decoration: none;
+        transform: translateX(2px);
+      }
+      .detail-cta:hover::after { transform: translateX(3px); }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="logo-area">
+          <a class="logo" href="wireframe.html">
+            <img src="../image/Level Up_logo横0330_1_1.png" alt="LEVEL UP">
+          </a>
+          <p class="header-info">放送のプロが仕掛ける<br>ユーザー参加型ゴルフメディア</p>
+        </div>
+        <nav class="global-nav" aria-label="グローバルナビゲーション">
+          <button class="nav-toggle" aria-expanded="false" aria-controls="global-nav-list" aria-label="メニューを開く">
+            <span class="nav-toggle-icon"><span></span><span></span><span></span></span>
+            <span class="nav-toggle-label">MENU</span>
+          </button>
+          <ul id="global-nav-list">
+            <li><a href="about.html">About</a></li>
+            <li><a href="information.html">Information</a></li>
+            <li><a href="movie.html">Movie</a></li>
+            <li><a href="event.html">Event Report</a></li>
+            <li><a href="join.html">JOIN</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <section class="detail-hero">
+        <img src="../image/イベント２.png" alt="第一回プロキャディコンペ">
+      </section>
+
+      <main class="content single">
+        <section class="main-column">
+
+          <a class="detail-back" href="information.html">← Information一覧へ</a>
+
+          <div class="detail-meta anim from-up">
+            <span class="detail-date">2026年7月28日</span>
+            <h1>第一回プロキャディコンペ</h1>
+          </div>
+
+          <div class="detail-body anim from-up">
+            <p>プロキャディと一緒に、最高のゴルフ体験を。一緒にレベルアップしよう！</p>
+            <p>プロのキャディとラウンドを共にできる、LEVEL UP初の特別企画です。開催概要や参加方法など最新の詳細情報は、下記の公式ページでご確認ください。</p>
+            <a class="detail-cta" href="https://levelupgolf-muwdnn8w.manus.space/" target="_blank" rel="noopener noreferrer">公式ページで詳細を見る</a>
+          </div>
+
+        </section>
+      </main>
+
+      <nav class="footer-nav" aria-label="フッターナビゲーション">
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="information.html">Information</a></li>
+          <li><a href="movie.html">Movie</a></li>
+          <li><a href="event.html">Event Report</a></li>
+          <li><a href="join.html">JOIN</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <footer>LEVEL UP Copyright 2026</footer>
+    </div>
+    <script src="main.js"></script>
+    <script>
+      // スクロール連動アニメーション
+      (function () {
+        var targets = document.querySelectorAll('.anim');
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        targets.forEach(function (el) { observer.observe(el); });
+      })();
+    </script>
+  </body>
+</html>

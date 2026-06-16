@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JOIN | LEVEL UP</title>
+    <meta name="description" content="LEVEL UPへの参加方法をご紹介します。NFT会員権、FiNANCiEコミュニティ、購入プラットフォームなど、あなたに合った入口からLEVEL UPに参加できます。">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="LEVEL UP">
+    <meta property="og:title" content="JOIN | LEVEL UP">
+    <meta property="og:description" content="LEVEL UPへの参加方法をご紹介します。NFT会員権、FiNANCiEコミュニティ、購入プラットフォームなど、あなたに合った入口からLEVEL UPに参加できます。">
+    <meta property="og:url" content="https://example.com/join/"><!-- TODO: 本番URLに変更 -->
+    <meta property="og:image" content="https://example.com/ogp.jpg"><!-- TODO: OGP画像パスに変更 -->
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@levelup_golf"><!-- TODO: 公式アカウントに変更 -->
+    <meta name="twitter:title" content="JOIN | LEVEL UP">
+    <meta name="twitter:description" content="LEVEL UPへの参加方法をご紹介します。NFT会員権、FiNANCiEコミュニティ、購入プラットフォームなど、あなたに合った入口からLEVEL UPに参加できます。">
+    <meta name="twitter:image" content="https://example.com/ogp.jpg"><!-- TODO: OGP画像パスに変更 -->
+    <link rel="stylesheet" href="page.css">
+    <style>
+      /* ── スクロール連動アニメーション ── */
+      .anim {
+        opacity: 0;
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+      .anim.from-up { transform: translateY(30px); }
+      .anim.visible { opacity: 1; transform: translate(0, 0); }
+
+      /* ── ページ冒頭ヒーロー ── */
+      .join-hero {
+        position: relative;
+        width: 100%;
+        height: clamp(173px, 20vw, 240px);
+        overflow: hidden;
+      }
+      .join-hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 20%;
+        display: block;
+      }
+      .join-hero::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(8, 38, 14, .62);
+      }
+      .join-hero-content {
+        position: absolute;
+        left: 0; right: 0; bottom: 0;
+        z-index: 1;
+        padding: clamp(20px, 4vw, 40px) clamp(20px, 6vw, 80px);
+      }
+      .join-hero-title {
+        font-size: clamp(22px, 3.6vw, 36px);
+        font-weight: 900;
+        color: #fff;
+        line-height: 1.4;
+        letter-spacing: .02em;
+        margin: 0 0 8px;
+        text-shadow: 0 2px 16px rgba(0,0,0,.4);
+      }
+      .join-hero-sub {
+        font-size: clamp(12px, 1.2vw, 15px);
+        color: rgba(255,255,255,.85);
+        line-height: 1.8;
+        margin: 0;
+      }
+      @media (max-width: 600px) {
+        .join-hero { height: clamp(147px, 37vw, 187px); }
+
+        /* セクション見出し：バッジと見出しを縦並びにして1行に収める */
+        .join-section-head {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+      }
+
+      /* ── セクション見出し（共通） ── */
+      .join-section-head {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        margin: 48px 0 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #c9efd4;
+        scroll-margin-top: 90px;
+      }
+      .join-section-head:first-of-type { margin-top: 32px; }
+      .join-eyebrow {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 900;
+        color: #225a3c;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        background: #eafaf0;
+        padding: 4px 12px;
+        border-radius: 20px;
+        white-space: nowrap;
+      }
+      .join-section-head h2 {
+        font-size: clamp(16px, 2.2vw, 22px);
+        font-weight: 900;
+        color: #0a2e10;
+        margin: 0;
+        letter-spacing: .03em;
+      }
+
+      /* ══════════ 3つの参加ルート ══════════ */
+      .route-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .route-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 24px 20px;
+        background: #fff;
+        border: 1px solid #c9efd4;
+        border-radius: 10px;
+        transition: box-shadow .2s, transform .2s;
+      }
+      .route-card:hover {
+        box-shadow: 0 6px 20px rgba(34,90,60,.15);
+        transform: translateY(-3px);
+      }
+      .route-hole {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 900;
+        color: #225a3c;
+        letter-spacing: .12em;
+        background: #eafaf0;
+        padding: 4px 12px;
+        border-radius: 20px;
+      }
+      .route-title {
+        font-size: 18px;
+        font-weight: 900;
+        color: #0a2e10;
+        margin: 4px 0 0;
+        letter-spacing: .03em;
+      }
+      .route-desc {
+        flex: 1;
+        font-size: 13px;
+        color: #4a5a4e;
+        line-height: 1.7;
+        margin: 0 0 8px;
+      }
+      .route-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 22px;
+        border: 2px solid #225a3c;
+        color: #225a3c;
+        font-size: 13px;
+        font-weight: 900;
+        border-radius: 50px;
+        letter-spacing: .04em;
+        transition: background .2s, color .2s, transform .2s;
+      }
+      .route-btn:hover {
+        background: #225a3c;
+        color: #fff;
+        text-decoration: none;
+        transform: translateX(2px);
+      }
+
+      /* ══════════ NFT会員権 ══════════ */
+      .member-hero {
+        display: flex;
+        gap: 28px;
+        align-items: flex-start;
+        margin-bottom: 28px;
+      }
+      .member-hero-img {
+        flex-shrink: 0;
+        width: 280px;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(34,90,60,.2);
+      }
+      .member-hero-img img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .member-intro {
+        flex: 1;
+        min-width: 0;
+      }
+      .member-intro h3 {
+        font-size: 16px;
+        font-weight: 900;
+        color: #0a2e10;
+        margin: 0 0 10px;
+        letter-spacing: .03em;
+      }
+      .member-intro p {
+        font-size: 13px;
+        color: #4a5a4e;
+        line-height: 1.9;
+        margin: 0;
+      }
+
+      .benefits-title {
+        margin: 0 0 14px;
+        padding: 10px 14px;
+        border-left: 5px solid #225a3c;
+        border-bottom: 1px solid #c9efd4;
+        background: #f4fbf5;
+        color: #0a2e10;
+        font-size: 16px;
+        font-weight: 900;
+        letter-spacing: .04em;
+        border-radius: 0 3px 0 0;
+      }
+      .benefits-list {
+        list-style: none;
+        margin: 0 0 28px;
+        padding: 0;
+        border: 1px solid #c9efd4;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .benefits-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 16px;
+        border-bottom: 1px solid #eaf5ec;
+        font-size: 13px;
+        color: #1a2e1e;
+        line-height: 1.7;
+      }
+      .benefits-list li:last-child { border-bottom: none; }
+      .benefit-icon {
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        background: #225a3c;
+        color: #c5ff4e;
+        font-size: 12px;
+        font-weight: 900;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 1px;
+      }
+      .benefit-text strong {
+        display: block;
+        font-weight: 700;
+        color: #0a2e10;
+        margin-bottom: 2px;
+      }
+
+      /* スペックグリッド */
+      .spec-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+      .spec-card {
+        background: #fff;
+        border: 1px solid #c9efd4;
+        border-radius: 8px;
+        padding: 14px 16px;
+        text-align: center;
+      }
+      .spec-card .spec-label {
+        display: block;
+        font-size: 11px;
+        color: #4a7a56;
+        font-weight: 700;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+      .spec-card .spec-value {
+        display: block;
+        font-size: 20px;
+        font-weight: 900;
+        color: #0a2e10;
+        line-height: 1.2;
+      }
+      .spec-card .spec-note {
+        display: block;
+        font-size: 11px;
+        color: #4a5a4e;
+        margin-top: 3px;
+      }
+      .spec-card.full {
+        grid-column: 1 / -1;
+        background: linear-gradient(135deg, #225a3c 0%, #0d5c28 100%);
+        border-color: transparent;
+      }
+      .spec-card.full .spec-label { color: rgba(255,255,255,.7); }
+      .spec-card.full .spec-value { color: #c5ff4e; font-size: 17px; }
+      .spec-card.full .spec-note  { color: rgba(255,255,255,.7); }
+
+      .member-cta-wrap {
+        text-align: center;
+        padding: 0;
+        scroll-margin-top: 90px;
+      }
+      .member-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 40px;
+        background: #225a3c;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 900;
+        border-radius: 50px;
+        letter-spacing: .06em;
+        transition: background .2s, transform .2s, box-shadow .2s;
+        box-shadow: 0 4px 16px rgba(34,90,60,.3);
+      }
+      .member-cta:hover {
+        background: #1a4530;
+        color: #fff;
+        text-decoration: none;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(34,90,60,.4);
+      }
+
+      /* ══════════ FiNANCiE ══════════ */
+      .financie-card {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        padding: 28px;
+        background: linear-gradient(135deg, #f4fbf5 0%, #e8f5eb 100%);
+        border: 1px solid #c9efd4;
+        border-radius: 10px;
+      }
+      .financie-img {
+        flex-shrink: 0;
+        width: 260px;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .financie-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border-radius: 8px;
+      }
+      .financie-body {
+        flex: 1;
+        min-width: 0;
+      }
+      .financie-service-name {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        color: #225a3c;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+        padding: 3px 12px;
+        border: 1px solid #a5ddb8;
+        border-radius: 20px;
+        background: #fff;
+      }
+      .financie-copy {
+        font-size: 18px;
+        font-weight: 900;
+        color: #0a2e10;
+        line-height: 1.7;
+        margin: 0 0 16px;
+        letter-spacing: .03em;
+      }
+      .financie-copy span { color: #225a3c; }
+      .financie-desc {
+        font-size: 13px;
+        color: #4a5a4e;
+        margin: 0 0 24px;
+        line-height: 1.8;
+      }
+      .financie-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 28px;
+        background: #225a3c;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 900;
+        border-radius: 50px;
+        letter-spacing: .04em;
+        transition: background .2s, transform .2s, box-shadow .2s;
+        box-shadow: 0 4px 16px rgba(34,90,60,.3);
+      }
+      .financie-cta:hover {
+        background: #1a4530;
+        color: #fff;
+        text-decoration: none;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(34,90,60,.4);
+      }
+      .financie-cta-arrow { transition: transform .2s; }
+      .financie-cta:hover .financie-cta-arrow { transform: translateX(4px); }
+
+      /* ── レスポンシブ ── */
+      @media (max-width: 700px) {
+        .route-grid { grid-template-columns: 1fr; }
+
+        .member-hero { flex-direction: column; }
+        .member-hero-img { width: 100%; }
+        .spec-grid { grid-template-columns: 1fr 1fr; }
+        .member-cta { font-size: 14px; padding: 14px 28px; }
+
+        .financie-card { flex-direction: column; gap: 20px; padding: 20px 16px; }
+        .financie-img { width: 100%; }
+        .financie-copy { font-size: 16px; }
+        .financie-cta { font-size: 14px; padding: 12px 22px; width: 100%; justify-content: center; }
+      }
+
+      @media (max-width: 420px) {
+        .spec-grid { grid-template-columns: 1fr; }
+        .spec-card.full { grid-column: 1; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="logo-area">
+          <a class="logo" href="wireframe.html">
+            <img src="../image/Level Up_logo横0330_1_1.png" alt="LEVEL UP">
+          </a>
+          <p class="header-info">放送のプロが仕掛ける<br>ユーザー参加型ゴルフメディア</p>
+        </div>
+        <nav class="global-nav" aria-label="グローバルナビゲーション">
+          <button class="nav-toggle" aria-expanded="false" aria-controls="global-nav-list" aria-label="メニューを開く">
+            <span class="nav-toggle-icon"><span></span><span></span><span></span></span>
+            <span class="nav-toggle-label">MENU</span>
+          </button>
+          <ul id="global-nav-list">
+            <li><a href="about.html">About</a></li>
+            <li><a href="information.html">Information</a></li>
+            <li><a href="movie.html">Movie</a></li>
+            <li><a href="event.html">Event Report</a></li>
+            <li><a href="join.html">JOIN</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <section class="join-hero">
+        <img src="../image/JOIN.jpg" alt="">
+        <div class="join-hero-content">
+          <h1 class="join-hero-title">JOIN</h1>
+          <p class="join-hero-sub">応援する。体験する。特典を受け取る。<br>あなたに合った入口から、LEVEL UPに参加できます。</p>
+        </div>
+      </section>
+
+      <main class="content single">
+        <section class="main-column">
+
+          <!-- ══════════ 3つの参加ルート ══════════ -->
+          <div class="join-section-head anim from-up">
+            <span class="join-eyebrow">Choose Your Entry</span>
+            <h2>あなたに合った参加方法を選ぶ</h2>
+          </div>
+
+          <div class="route-grid anim from-up">
+            <div class="route-card">
+              <span class="route-hole">HOLE 01</span>
+              <h3 class="route-title">NFT会員権</h3>
+              <p class="route-desc">限定コンペや保有者特典を楽しみたい方へ</p>
+              <a class="route-btn" href="#nft">NFT会員権を見る →</a>
+            </div>
+            <div class="route-card">
+              <span class="route-hole">HOLE 02</span>
+              <h3 class="route-title">FiNANCiEコミュニティ</h3>
+              <p class="route-desc">まずは応援・交流から始めたい方へ</p>
+              <a class="route-btn" href="#financie">コミュニティに参加する →</a>
+            </div>
+            <div class="route-card">
+              <span class="route-hole">HOLE 03</span>
+              <h3 class="route-title">ECサイト（準備中）</h3>
+              <p class="route-desc">LEVEL UPのオリジナルグッズ確認してみよう</p>
+              <a class="route-btn" href="#ec">オリジナルグッズを確認 →</a>
+            </div>
+          </div>
+
+          <!-- ══════════ NFT会員権 ══════════ -->
+          <div class="join-section-head anim from-up" id="nft">
+            <span class="join-eyebrow">Online Membership</span>
+            <h2>NFT会員権</h2>
+          </div>
+
+          <!-- NFT会員権とは -->
+          <div class="member-hero anim from-up">
+            <div class="member-hero-img">
+              <img src="../image/NFTイメージ.png" alt="LEVEL UP NFT会員権">
+            </div>
+            <div class="member-intro">
+              <h3>NFT会員権とは</h3>
+              <p>
+                LEVEL UP NFT会員権は、ゴルフ界をともに盛り上げる「参加権」です。保有することで、限定コンペやプロデュース企画への参加、プロキャディと一緒にラウンドできる特別イベントなど、ここでしか得られない体験に出会えます。さらに、保有期間に応じてトークンが定期的に配布される仕組みもあり、応援が形になって還ってくる会員権です。
+              </p>
+            </div>
+          </div>
+
+          <!-- 保有者特典 -->
+          <h3 class="benefits-title anim from-up">NFT会員権 保有者特典</h3>
+          <ul class="benefits-list anim from-up">
+            <li>
+              <span class="benefit-icon">1</span>
+              <span class="benefit-text">
+                <strong>大規模大会への参加権利</strong>
+                宮崎のような大〜中規模大会への参加権利。10口以上のホルダーは年3回まで利用可能。
+              </span>
+            </li>
+            <li>
+              <span class="benefit-icon">2</span>
+              <span class="benefit-text">
+                <strong>プロデュース企画・イベント参加</strong>
+                金森直哉氏・片山晋呉プロデュースの企画やイベントへの参加権利。
+              </span>
+            </li>
+            <li>
+              <span class="benefit-icon">3</span>
+              <span class="benefit-text">
+                <strong>プロキャディ同伴イベント割引券</strong>
+                プロキャディと一緒にラウンドするなど、特別イベントへのディスカウント参加券。
+              </span>
+            </li>
+            <li>
+              <span class="benefit-icon">4</span>
+              <span class="benefit-text">
+                <strong>トークン定期配布（キャピタルゲイン）</strong>
+                保有開始から1年後より、3年間にわたり毎月約2.77%ずつトークンを定期配布。後に売買も可能。
+              </span>
+            </li>
+          </ul>
+
+          <!-- 会員権の詳細スペック -->
+          <h3 class="benefits-title anim from-up">会員権の詳細</h3>
+          <div class="spec-grid anim from-up">
+            <div class="spec-card">
+              <span class="spec-label">発行総数</span>
+              <span class="spec-value">30,000<small style="font-size:13px;font-weight:700;">枚</small></span>
+            </div>
+            <div class="spec-card">
+              <span class="spec-label">販売価格</span>
+              <span class="spec-value">500〜5,000</span>
+              <span class="spec-note">USDT（フェーズ毎に変動）</span>
+            </div>
+            <div class="spec-card">
+              <span class="spec-label">配布用トークン</span>
+              <span class="spec-value">100億<small style="font-size:13px;font-weight:700;">枚</small></span>
+            </div>
+            <div class="spec-card">
+              <span class="spec-label">初期流動性</span>
+              <span class="spec-value">10%</span>
+              <span class="spec-note">0.06 USD〜</span>
+            </div>
+            <div class="spec-card full">
+              <span class="spec-label">上場・目標価格</span>
+              <span class="spec-value">今夏上場予定 ／ 配布開始前に 0.3 USD 目標</span>
+              <span class="spec-note">1年後より3年間、毎月約2.77%ずつ定期配布</span>
+            </div>
+          </div>
+
+          <!-- NFTプラットフォームへのCTA -->
+          <div class="member-cta-wrap anim from-up" id="platform">
+            <a class="member-cta" href="https://levelupgolftoken.com/" target="_blank" rel="noopener noreferrer">
+              NFT購入プラットフォームへ →
+            </a>
+          </div>
+
+          <!-- ══════════ FiNANCiE ══════════ -->
+          <div class="join-section-head anim from-up" id="financie">
+            <span class="join-eyebrow">FiNANCiE</span>
+            <h2>コミュニティに参加する</h2>
+          </div>
+
+          <div class="financie-card anim from-up">
+            <div class="financie-img">
+              <img src="../image/ファンディングの時の奴.jpg" alt="FiNANCiE LEVEL UP コミュニティ">
+            </div>
+            <div class="financie-body">
+              <span class="financie-service-name">Community Service</span>
+              <p class="financie-copy">
+                NFT購入の前に、まずは活動を知る。<br>
+                応援や交流から始められる<br>
+                <span>「FiNANCiE」</span>コミュニティ
+              </p>
+              <p class="financie-desc">
+                LEVEL UPの最新情報のチェックや、メンバーとの交流ができる入口です。NFT会員権の購入を迷っている方も、まずはここでLEVEL UPの雰囲気に触れてみてください。
+              </p>
+              <a class="financie-cta" href="https://financie.jp/users/levelup" target="_blank" rel="noopener noreferrer">
+                LEVEL UP コミュニティへ
+                <span class="financie-cta-arrow">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- ══════════ EC SITE ══════════ -->
+          <div class="join-section-head anim from-up" id="ec">
+            <span class="join-eyebrow">EC SITE</span>
+            <h2>オリジナルグッズ</h2>
+          </div>
+
+          <div class="financie-card anim from-up">
+            <div class="financie-img">
+              <img src="../image/グッズ参考.jpg" alt="LEVEL UP オリジナルグッズ">
+            </div>
+            <div class="financie-body">
+              <span class="financie-service-name">Original Goods</span>
+              <p class="financie-copy">
+                LEVEL UPの想いをまとう、<br>
+                <span>オリジナルグッズ</span>
+              </p>
+              <p class="financie-desc">
+                キャップやタオル、ボールなどのLEVEL UPオリジナルグッズを近日公開予定です。公開までは、特設ページから最新情報をお待ちください。
+              </p>
+              <a class="financie-cta" href="#" target="_blank" rel="noopener noreferrer"><!-- TODO: ECサイト公開後に外部URLへ変更 -->
+                ECサイトへ（公開準備中）
+                <span class="financie-cta-arrow">→</span>
+              </a>
+            </div>
+          </div>
+
+        </section>
+      </main>
+
+      <nav class="footer-nav" aria-label="フッターナビゲーション">
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="information.html">Information</a></li>
+          <li><a href="movie.html">Movie</a></li>
+          <li><a href="event.html">Event Report</a></li>
+          <li><a href="join.html">JOIN</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <footer>LEVEL UP Copyright 2026</footer>
+    </div>
+    <script src="main.js"></script>
+    <script>
+      // スクロール連動アニメーション
+      (function () {
+        var targets = document.querySelectorAll('.anim');
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        targets.forEach(function (el) { observer.observe(el); });
+      })();
+    </script>
+  </body>
+</html>

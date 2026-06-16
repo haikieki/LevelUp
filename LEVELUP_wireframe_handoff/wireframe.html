@@ -1,0 +1,1082 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LEVEL UP | 放送のプロが仕掛けるユーザー参加型ゴルフメディア</title>
+
+    <!-- SEO -->
+    <meta name="description" content="放送作家・金森直哉をプロデューサーに、ゴルフ番組制作のプロが仕掛けるユーザー参加型ゴルフメディア。プロ応援・限定イベント・オリジナルグッズなど、ファンとプロをつなぐ体験を提供します。">
+
+    <!-- OGP -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="LEVEL UP">
+    <meta property="og:title" content="LEVEL UP | 放送のプロが仕掛けるユーザー参加型ゴルフメディア">
+    <meta property="og:description" content="放送作家・金森直哉をプロデューサーに、ゴルフ番組制作のプロが仕掛けるユーザー参加型ゴルフメディア。プロ応援・限定イベント・オリジナルグッズなど、ファンとプロをつなぐ体験を提供します。">
+    <meta property="og:url" content="https://preeminent-kelpie-92bb0f.netlify.app/LEVELUP_wireframe_handoff/wireframe.html">
+    <meta property="og:image" content="https://example.com/ogp.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="ja_JP">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@levelup_golf">
+    <meta name="twitter:title" content="LEVEL UP | 放送のプロが仕掛けるユーザー参加型ゴルフメディア">
+    <meta name="twitter:description" content="放送作家・金森直哉をプロデューサーに、ゴルフ番組制作のプロが仕掛けるユーザー参加型ゴルフメディア。">
+    <meta name="twitter:image" content="https://example.com/ogp.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        color: #1a2e1e;
+        background: #fff;
+        font-family: "Noto Sans JP", "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+        font-size: clamp(13px, 1.2vw, 15px);
+        line-height: 1.8;
+      }
+
+      a { color: #225a3c; text-decoration: none; transition: color .2s; }
+      a:hover { color: #1a4530; text-decoration: underline; }
+
+      /* ════════════════════════════
+         ローディングオーバーレイ
+         ════════════════════════════ */
+      #loading-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: #f0f9f2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 32px;
+        transition: opacity 0.8s ease;
+      }
+
+      /* ゴルファー3コマ */
+      .ld-golfer-wrap {
+        position: relative;
+        width: 200px;
+        height: 250px;
+      }
+
+      .ld-frame {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 180px;
+        height: 240px;
+        object-fit: contain;
+        object-position: bottom center;
+        display: none;
+      }
+
+      .ld-frame.active { display: block; }
+
+      /* 飛球線SVG */
+      .ld-ball-svg {
+        position: absolute;
+        top: 0;
+        left: -40px;
+        width: 340px;
+        height: 250px;
+        overflow: visible;
+        pointer-events: none;
+      }
+
+      /* ローディングテキスト */
+      .ld-text {
+        color: rgba(10,46,16,.55);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .3em;
+        text-transform: uppercase;
+        margin: 0;
+      }
+
+      /* ── フルブリード ── */
+      .page { width: 100%; background: #fff; }
+
+      /* ── ヘッダー：緑1段レイアウト ── */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        align-items: stretch;
+        background: #fff;
+      }
+
+      .logo-area {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        padding: 10px clamp(16px, 3vw, 40px);
+        background: transparent;
+        border-bottom: none;
+        border-right: 1px solid rgba(34,90,60,.25);
+      }
+
+      .logo { display: inline-flex; align-items: center; background: transparent; transition: opacity .15s; }
+      .logo img { height: 44px; width: auto; display: block; }
+      .logo:hover { text-decoration: none; opacity: 0.75; }
+
+      /* ヘッダーキャッチコピーは1段化で非表示 */
+      .header-info { display: none; }
+
+      /* ── ナビ（ロゴの右に横並び） ── */
+      .global-nav {
+        flex: 1;
+        background: transparent;
+        display: flex;
+        align-items: stretch;
+      }
+
+      .global-nav ul {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        margin: 0;
+        padding: 0 clamp(4px, 1vw, 16px);
+        list-style: none;
+      }
+
+      .global-nav li { border-right: 1px solid rgba(34,90,60,.2); display: flex; }
+
+      .global-nav a {
+        display: flex;
+        align-items: center;
+        padding: 0 clamp(8px, 1.1vw, 18px);
+        color: #0a2e10;
+        font-size: clamp(11px, 1vw, 13px);
+        font-weight: 700;
+        letter-spacing: .03em;
+        white-space: nowrap;
+        transition: background .2s, color .2s;
+      }
+      .global-nav a:hover { background: rgba(34,90,60,.12); color: #225a3c; text-decoration: none; }
+      .nav-toggle { display: none; }
+
+      /* ── ヒーロー動画（フルブリード・フェードイン） ── */
+      @keyframes heroFadeIn {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+      }
+
+      .hero-section {
+        position: relative;
+        width: 100%;
+        height: clamp(280px, 56.25vw, 90vh); /* 16:9比率・最大90vh */
+        background: #000;
+        overflow: hidden;
+        line-height: 0;
+        opacity: 0;
+        animation: heroFadeIn 1.4s ease 0.2s forwards;
+      }
+
+      .hero-video-wrap {
+        display: block;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+      }
+
+      .hero-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;        /* 黒帯なし・中央基準でトリミング */
+        object-position: center center;
+        display: none;
+      }
+
+      .hero-video.active {
+        display: block;
+      }
+
+      /* ── ヒーロー：左グラデーションオーバーレイ ── */
+      .hero-gradient {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to right,
+          rgba(0,0,0,.62) 0%,
+          rgba(0,0,0,.38) 35%,
+          rgba(0,0,0,.08) 65%,
+          rgba(0,0,0,0)   100%
+        );
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      /* ── ヒーローテキスト ── */
+      .hero-caption {
+        position: absolute;
+        left: 6vw;
+        bottom: 12vh;
+        z-index: 3;
+        max-width: clamp(260px, 45vw, 600px);
+        pointer-events: none;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity .5s ease, transform .5s ease;
+      }
+
+      .hero-caption.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .hero-caption-main {
+        display: block;
+        font-size: clamp(14px, 1.8vw, 22px);
+        font-weight: 900;
+        color: #fff;
+        line-height: 1.6;
+        letter-spacing: .02em;
+        text-shadow: 0 2px 8px rgba(0,0,0,.55);
+        margin-bottom: 8px;
+      }
+
+      .hero-movie-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 14px;
+        padding: 8px 22px 8px 18px;
+        background: #c5ff4e;
+        color: #fff;
+        font-size: clamp(11px, 1vw, 13px);
+        font-weight: 900;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        border-radius: 50px;
+        text-shadow: 0 1px 4px rgba(0,0,0,.35);
+        box-shadow: 0 2px 12px rgba(0,0,0,.25);
+        pointer-events: auto;
+        transition: background .2s, transform .15s, box-shadow .2s;
+        text-decoration: none;
+      }
+
+      .hero-movie-btn:hover {
+        background: #d8ff72;
+        color: #fff;
+        text-decoration: none;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 18px rgba(0,0,0,.3);
+      }
+
+      .hero-movie-btn::after {
+        content: '»';
+        font-size: 1.1em;
+        line-height: 1;
+      }
+
+      .hero-dots {
+        position: absolute;
+        bottom: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 8px;
+        z-index: 10;
+      }
+
+      .hero-dots button {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 2px solid rgba(255,255,255,.8);
+        background: transparent;
+        cursor: pointer;
+        padding: 0;
+        transition: background .2s;
+      }
+
+      .hero-dots button.active {
+        background: #c5ff4e;
+        border-color: #c5ff4e;
+      }
+
+      /* ── ② ベネフィットバンド ── */
+      .benefit-band {
+        background: linear-gradient(135deg, #0a2e10 0%, #225a3c 100%);
+        padding: clamp(20px, 3.5vw, 40px) clamp(20px, 6vw, 80px);
+        text-align: center;
+      }
+
+      .benefit-band p {
+        font-size: clamp(14px, 1.8vw, 20px);
+        color: #fff;
+        margin: 0;
+        line-height: 1.9;
+        font-weight: 700;
+      }
+
+      .benefit-band strong { color: #c5ff4e; }
+
+      /* ── コンテンツ ── */
+      .content {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
+        background: #fff;
+      }
+
+      .main-column { min-width: 0; }
+
+      .page-section {
+        padding: clamp(28px, 4vw, 56px) clamp(20px, 6vw, 80px);
+        border-bottom: 1px solid #eaf5ec;
+      }
+
+      .page-section:last-child { border-bottom: none; }
+
+      /* 奇数セクション：白 / 偶数：薄緑 で交互に */
+      .page-section:nth-child(even) { background: #f4fbf5; }
+
+      .section-title {
+        margin: 0 0 24px;
+        padding: 10px 16px;
+        border-left: 5px solid #225a3c;
+        border-bottom: 1px solid #c9efd4;
+        background: #f4fbf5;
+        color: #0a2e10;
+        font-size: clamp(15px, 1.8vw, 20px);
+        font-weight: 900;
+        letter-spacing: .04em;
+        border-radius: 0 3px 0 0;
+      }
+
+      .page-section:nth-child(even) .section-title { background: #e8f5eb; }
+
+      /* ── 記事カード ── */
+      .article {
+        display: grid;
+        grid-template-columns: clamp(160px, 18vw, 220px) 1fr;
+        gap: 20px;
+        padding: 20px;
+        margin: 0 0 16px;
+        border: 1px solid #e0f0e5;
+        border-radius: 8px;
+        background: #fff;
+        transition: border-color .2s, box-shadow .2s, transform .2s;
+      }
+
+      .article:hover {
+        border-color: #a5ddb8;
+        box-shadow: 0 4px 20px rgba(34,90,60,.1);
+        transform: translateY(-2px);
+      }
+
+      .article:last-child { margin-bottom: 0; }
+
+      .article figure { margin: 0; overflow: hidden; border-radius: 6px; }
+
+      .thumb-img {
+        width: 100%;
+        height: clamp(100px, 12vw, 140px);
+        object-fit: cover;
+        display: block;
+        border-radius: 6px;
+      }
+
+      .article h3 {
+        margin: 0 0 8px;
+        color: #0a2e10;
+        font-size: clamp(14px, 1.5vw, 17px);
+        line-height: 1.5;
+        font-weight: 900;
+      }
+
+      .article p { margin: 0 0 12px; color: #4a5a4e; font-size: clamp(12px, 1.1vw, 14px); line-height: 1.7; }
+
+      .more {
+        display: inline-block;
+        padding: 5px 16px;
+        background: #225a3c;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        border-radius: 20px;
+        letter-spacing: .04em;
+        transition: background .2s, transform .15s;
+      }
+
+      .more:hover { background: #1a4530; color: #fff; text-decoration: none; transform: translateX(2px); }
+
+      /* ── ③ 4つのLEVEL UP グリッド ── */
+      .levelup-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: clamp(12px, 2vw, 24px);
+        margin-top: 8px;
+      }
+
+      .levelup-card {
+        background: #fff;
+        border: 1px solid #c9efd4;
+        border-radius: 12px;
+        padding: clamp(14px, 2vw, 22px);
+        text-align: center;
+        transition: box-shadow .2s, transform .2s;
+      }
+
+      .levelup-card:hover {
+        box-shadow: 0 6px 24px rgba(34,90,60,.12);
+        transform: translateY(-3px);
+      }
+
+      .levelup-card img {
+        width: 100%;
+        height: clamp(120px, 14vw, 200px);
+        object-fit: contain;
+        display: block;
+        margin-bottom: 14px;
+      }
+
+      .levelup-card h3 {
+        font-size: clamp(12px, 1.2vw, 15px);
+        font-weight: 900;
+        color: #0a2e10;
+        margin: 0 0 8px;
+        line-height: 1.5;
+      }
+
+      .levelup-card p {
+        font-size: clamp(11px, 1vw, 13px);
+        color: #4a5a4e;
+        line-height: 1.7;
+        margin: 0;
+      }
+
+      /* ── 芝生イントロセクション ── */
+      .sod-intro {
+        position: relative;
+        width: 100%;
+        padding: clamp(56px, 10vw, 120px) clamp(20px, 6vw, 80px);
+        background-image: url('../image/芝生.jpg');
+        background-size: cover;
+        background-position: center 60%;
+        text-align: center;
+        overflow: hidden;
+      }
+      .sod-intro::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(8, 38, 14, .70);
+      }
+      .sod-intro-inner {
+        position: relative;
+        z-index: 1;
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      .sod-intro-en {
+        display: block;
+        font-size: clamp(10px, 1vw, 12px);
+        font-weight: 700;
+        letter-spacing: .28em;
+        color: #c5ff4e;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+      .sod-intro-copy {
+        font-size: clamp(18px, 2.6vw, 34px);
+        font-weight: 900;
+        color: #fff;
+        line-height: 1.65;
+        letter-spacing: .04em;
+        text-shadow: 0 2px 16px rgba(0,0,0,.45);
+        margin: 0 0 20px;
+      }
+      .sod-intro-sub {
+        font-size: clamp(13px, 1.4vw, 16px);
+        color: rgba(255,255,255,.78);
+        letter-spacing: .03em;
+        line-height: 2;
+        margin: 0 0 28px;
+      }
+      .sod-intro-sub .m-break { display: none; }
+
+      .sod-intro-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 28px;
+        border: 1px solid rgba(255,255,255,.4);
+        border-radius: 50px;
+        color: rgba(255,255,255,.85);
+        font-size: clamp(12px, 1vw, 14px);
+        font-weight: 700;
+        letter-spacing: .1em;
+        text-decoration: none;
+        transition: background .2s, border-color .2s, color .2s;
+      }
+
+      .sod-intro-btn::after {
+        content: '→';
+        font-size: .9em;
+        transition: transform .2s;
+      }
+
+      .sod-intro-btn:hover {
+        background: rgba(255,255,255,.12);
+        border-color: rgba(255,255,255,.7);
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .sod-intro-btn:hover::after {
+        transform: translateX(4px);
+      }
+
+      /* ── フィーチャー行（画像＋テキスト交互配置） ── */
+      .feature-rows {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(40px, 7vw, 96px);
+        padding: clamp(40px, 6vw, 88px) clamp(20px, 5vw, 80px);
+      }
+
+      .feature-row {
+        display: flex;
+        align-items: center;
+        gap: clamp(28px, 4vw, 64px);
+        opacity: 0;
+        transform: translateY(50px);
+        transition: opacity .9s ease, transform .9s ease;
+      }
+
+      .feature-row.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .feature-row.reverse {
+        flex-direction: row-reverse;
+      }
+
+      .feature-row-img {
+        flex: 1 1 50%;
+        min-width: 0;
+        border-radius: 14px;
+        overflow: hidden;
+      }
+
+      .feature-row-img img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        display: block;
+      }
+
+      .feature-row-body {
+        flex: 1 1 50%;
+        min-width: 0;
+      }
+
+      .feature-row-body h3 {
+        font-size: clamp(18px, 2.4vw, 30px);
+        font-weight: 900;
+        color: #0a2e10;
+        margin: 0 0 18px;
+        line-height: 1.55;
+      }
+
+      .feature-row-body p {
+        font-size: clamp(13px, 1.2vw, 16px);
+        color: #4a5a4e;
+        line-height: 2;
+        margin: 0;
+      }
+
+      @media (max-width: 760px) {
+        .feature-rows { gap: 36px; padding: 28px 16px; }
+        .feature-row,
+        .feature-row.reverse {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 18px;
+        }
+        .feature-row-img img { aspect-ratio: 16 / 10; }
+        .feature-row-body h3 { font-size: 18px; }
+      }
+
+      /* ── フッターナビ ── */
+      .footer-nav {
+        border-top: 2px solid #c9efd4;
+        background: #f4fbf5;
+      }
+      .footer-nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 0;
+        padding: 14px clamp(16px, 4vw, 60px);
+        list-style: none;
+      }
+      .footer-nav li {
+        padding: 4px 14px;
+        border-right: 1px solid #a5ddb8;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      .footer-nav li:last-child { border-right: 0; }
+      .footer-nav a { color: #0a5a22; }
+
+      /* ── SNSフッター ── */
+      .sns-footer {
+        padding: clamp(48px, 8vw, 96px) clamp(20px, 5vw, 72px) clamp(32px, 5vw, 56px);
+        background: linear-gradient(160deg, #071e0a 0%, #0a2e10 40%, #0d5c28 100%);
+        text-align: center;
+      }
+      .sns-footer-logo {
+        height: clamp(36px, 4vw, 52px);
+        width: auto;
+        margin-bottom: 32px;
+        opacity: .88;
+        filter: brightness(0) invert(1);
+      }
+      .sns-icons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: clamp(12px, 3vw, 32px);
+        margin-bottom: 36px;
+        flex-wrap: wrap;
+      }
+      .sns-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: clamp(44px, 5vw, 56px);
+        height: clamp(44px, 5vw, 56px);
+        border-radius: 50%;
+        background: rgba(255,255,255,.1);
+        border: 1px solid rgba(255,255,255,.22);
+        transition: background .2s, transform .15s, border-color .2s;
+        color: #fff;
+        text-decoration: none;
+      }
+      .sns-icon:hover {
+        background: rgba(197,255,78,.18);
+        border-color: #c5ff4e;
+        transform: translateY(-3px);
+        text-decoration: none;
+      }
+      .sns-icon svg {
+        width: clamp(18px, 2vw, 24px);
+        height: clamp(18px, 2vw, 24px);
+        fill: #fff;
+        display: block;
+      }
+      .sns-footer-copy {
+        color: rgba(255,255,255,.38);
+        font-size: 11px;
+        letter-spacing: .12em;
+        margin: 0;
+      }
+
+      /* ═══════════════════════ タブレット ≤900px ═══════════════════════ */
+      @media (max-width: 900px) {
+        .logo-area { padding: 10px 16px; }
+        .logo img { height: 38px; }
+        .global-nav a { font-size: 11px; padding: 0 8px; }
+        .footer-nav li { padding: 4px 8px; font-size: 12px; }
+      }
+
+      /* ═══════════════════════ スマートフォン ≤600px ═══════════════════════ */
+      @media (max-width: 600px) {
+        body { font-size: 13px; }
+
+        /* ヘッダー：ロゴ左／ハンバーガーを右端に固定 */
+        header { justify-content: space-between; }
+
+        .logo-area { padding: 10px 14px; border-right: none; }
+        .logo img { height: 36px; }
+
+        /* モバイル：ナビを右側ハンバーガーに */
+        .global-nav {
+          flex: 0 0 auto;
+          flex-direction: column;
+          align-items: flex-end;
+          position: relative;
+        }
+
+        .nav-toggle {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          padding: 12px 16px;
+          background: none;
+          border: none;
+          cursor: pointer;
+          color: #0a2e10;
+          font-size: 11px;
+          font-weight: 900;
+          letter-spacing: .12em;
+          text-transform: uppercase;
+          height: 100%;
+        }
+
+        .nav-toggle-icon { display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; }
+        .nav-toggle-icon span { display: block; width: 20px; height: 2px; background: #0a2e10; border-radius: 1px; transition: transform .25s ease, opacity .25s ease; }
+        .global-nav.open .nav-toggle-icon span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .global-nav.open .nav-toggle-icon span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .global-nav.open .nav-toggle-icon span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        /* ドロップダウンメニュー */
+        .global-nav ul {
+          position: absolute;
+          top: 100%;
+          right: 0;
+          width: 100vw;
+          display: grid;
+          grid-template-columns: 1fr;
+          padding: 0;
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height .3s ease;
+          background: #fff;
+        }
+        .global-nav.open ul { max-height: 600px; }
+        .global-nav li { border-bottom: 1px solid rgba(255,255,255,.1); border-right: none; display: block; }
+        .global-nav a { padding: 12px 20px; font-size: 13px; display: block; white-space: normal; }
+
+        /* ヒーロー動画：モバイルはPCと同じ16:9でフルブリード表示（黒帯回避） */
+        .hero-section { height: 56.25vw; }
+
+        .sod-intro-copy { font-size: 17px; }
+        .sod-intro-sub { font-size: 12px; letter-spacing: .02em; }
+        .sod-intro-sub .m-break { display: inline; }
+        .sns-icons { gap: 14px; }
+        .sns-icon { width: 44px; height: 44px; }
+
+        .footer-nav ul { flex-direction: column; padding: 8px 14px; }
+        .footer-nav li { padding: 7px 0; border-right: 0; border-bottom: 1px solid #c9efd4; font-size: 13px; }
+        .footer-nav li:last-child { border-bottom: 0; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ── ローディングオーバーレイ ── -->
+    <div id="loading-overlay" aria-label="読み込み中">
+      <div class="ld-golfer-wrap">
+        <!-- 構える -->
+        <img src="../image/1.png" class="ld-frame active" id="ldf0" alt="">
+        <!-- スイング中 -->
+        <img src="../image/2.png" class="ld-frame" id="ldf1" alt="">
+        <!-- 打った後 -->
+        <img src="../image/3.png" class="ld-frame" id="ldf2" alt="">
+        <!-- 飛球線 -->
+        <svg class="ld-ball-svg" id="ldBallSvg" viewBox="0 0 300 250"
+             xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path id="ldBallPath"
+                d="M 148 232 C 188 182, 252 96, 292 18"
+                fill="none"
+                stroke="rgba(34,90,60,0.7)"
+                stroke-width="1.5"
+                stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="ld-text">YARD loading...</p>
+    </div>
+
+    <div class="page">
+      <header>
+        <div class="logo-area">
+          <a class="logo" href="wireframe.html">
+            <img src="../image/Level Up_logo横0330_1_1.png" alt="LEVEL UP">
+          </a>
+          <p class="header-info">放送のプロが仕掛ける<br>ユーザー参加型ゴルフメディア</p>
+        </div>
+
+        <nav class="global-nav" aria-label="グローバルナビゲーション">
+          <button class="nav-toggle" aria-expanded="false" aria-controls="global-nav-list" aria-label="メニューを開く">
+            <span class="nav-toggle-icon"><span></span><span></span><span></span></span>
+            <span class="nav-toggle-label">MENU</span>
+          </button>
+          <ul id="global-nav-list">
+            <li><a href="about.html">About</a></li>
+            <li><a href="information.html">Information</a></li>
+            <li><a href="movie.html">Movie</a></li>
+            <li><a href="event.html">Event Report</a></li>
+            <li><a href="join.html">JOIN</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <!-- ── ヒーロー動画（フルブリード） ── -->
+      <section class="hero-section" aria-label="メインビジュアル">
+        <!-- 動画エリア：クリックでムービーページへ -->
+        <a href="movie.html" class="hero-video-wrap">
+          <video class="hero-video active" id="video0" muted playsinline preload="auto">
+            <source src="../image/M-1.mp4" type="video/mp4">
+          </video>
+          <video class="hero-video" id="video1" muted playsinline preload="none">
+            <source src="../image/M-2.mp4" type="video/mp4">
+          </video>
+          <video class="hero-video" id="video2" muted playsinline preload="none">
+            <source src="../image/M-3.mp4" type="video/mp4">
+          </video>
+        </a>
+
+        <!-- 左グラデーションオーバーレイ（文字可読性確保） -->
+        <div class="hero-gradient" aria-hidden="true"></div>
+
+        <!-- 動画キャプション（各動画に対応） -->
+        <div class="hero-caption active" id="caption0" aria-hidden="true">
+          <span class="hero-caption-main">PGAレジェンドの協力でかつてない映像でお届けします！</span>
+          <a class="hero-movie-btn" href="movie.html">MOVIE</a>
+        </div>
+        <div class="hero-caption" id="caption1" aria-hidden="true">
+          <span class="hero-caption-main">尾崎直道、片山晋呉、両キャプテンの元、大作戦会議！？<br>晋呉プロの大会に賭ける想い、、。</span>
+          <a class="hero-movie-btn" href="movie.html">MOVIE</a>
+        </div>
+        <div class="hero-caption" id="caption2" aria-hidden="true">
+          <span class="hero-caption-main">片山晋呉 presents PGA レジェンド東西対抗戦！<br>尾崎直道・宮本勝昌・深掘圭一郎・谷口徹・伊澤利光 ほか</span>
+          <a class="hero-movie-btn" href="movie.html">MOVIE</a>
+        </div>
+
+        <!-- 切り替えドット -->
+        <div class="hero-dots" id="heroDots">
+          <button class="dot active" data-index="0" aria-label="動画1"></button>
+          <button class="dot" data-index="1" aria-label="動画2"></button>
+          <button class="dot" data-index="2" aria-label="動画3"></button>
+        </div>
+      </section>
+
+      <!-- ── ② 芝生イントロセクション ── -->
+      <section class="sod-intro">
+        <div class="sod-intro-inner">
+          <span class="sod-intro-en">Golf × Fan × Community</span>
+          <p class="sod-intro-copy">ゴルフを通じて人生を豊かにする<br>ファン参加型のゴルフコミュニティ</p>
+          <p class="sod-intro-sub">観るだけじゃない——<br class="m-break">参加して、体験して、応援する。<br>それが、LEVEL UPの楽しみ方です。</p>
+          <a class="sod-intro-btn" href="about.html">詳しく知る</a>
+        </div>
+      </section>
+
+      <!-- ── ③ フィーチャー行（画像＋テキスト交互配置・スクロールフェードイン） ── -->
+      <div class="feature-rows">
+
+        <!-- 金森さん：画像左／テキスト右 -->
+        <article class="feature-row">
+          <div class="feature-row-img">
+            <img src="../image/金森さん.jpg" alt="金森直哉" style="object-position: center 10%;">
+          </div>
+          <div class="feature-row-body">
+            <h3>放送のプロが仕掛ける 新感覚ゴルフメディア</h3>
+            <p>放送作家・金森直哉をプロデューサーに、ゴルフ番組やドキュメンタリー番組の制作経験を持つスタッフが集結。ユーザー参加型のゴルフメディアを展開します。</p>
+          </div>
+        </article>
+
+        <!-- 片山さん：画像右／テキスト左 -->
+        <article class="feature-row reverse">
+          <div class="feature-row-img">
+            <img src="../image/片山さん１.png" alt="片山晋呉">
+          </div>
+          <div class="feature-row-body">
+            <h3>プロのメソッドを継承する挑戦</h3>
+            <p>男子ツアー歴代賞金王に輝いた永久シード選手片山晋呉プロが持つ独自メソッドを惜しみなくティーチングプロに伝授。</p>
+          </div>
+        </article>
+
+        <!-- 応援がつなぐ：画像左／テキスト右 -->
+        <article class="feature-row">
+          <div class="feature-row-img">
+            <img src="../image/応援が繋ぐ2.jpg" alt="応援がつなぐ">
+          </div>
+          <div class="feature-row-body">
+            <h3>応援がつなぐ リアルとプロダクト</h3>
+            <p>リアルイベントでは、応援してくれたファンのみが参加できるクローズドのゴルフコンペを定期的に開催。ファン投票で選ばれたゴルフギアやグッズの販売も目指します。</p>
+          </div>
+        </article>
+
+        <!-- オーディエンス：画像右／テキスト左 -->
+        <article class="feature-row reverse">
+          <div class="feature-row-img">
+            <img src="../image/オーディエンス.png" alt="新しいトーナメントの形">
+          </div>
+          <div class="feature-row-body">
+            <h3>3Holes × 6Rounds 新しいトーナメントの形を目指して</h3>
+            <p>ギャラリーが見やすく、盛り上がりやすく、応援しやすい劇場型トーナメントの開催を目指すなど、FiNANCiEに集まるゴルフファンが自分達の手で応援する参加型メディアを目指します。</p>
+          </div>
+        </article>
+
+      </div>
+
+      <nav class="footer-nav" aria-label="フッターナビゲーション">
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="information.html">Information</a></li>
+          <li><a href="movie.html">Movie</a></li>
+          <li><a href="event.html">Event Report</a></li>
+          <li><a href="join.html">JOIN</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- ── SNSフッター ── -->
+      <footer class="sns-footer">
+        <img src="../image/Level Up_logo横0330_1_1.png" alt="LEVEL UP" class="sns-footer-logo">
+
+        <div class="sns-icons">
+          <!-- X (Twitter) -->
+          <a class="sns-icon" href="https://x.com/LevelUp3648?s=20" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <!-- Instagram -->
+          <a class="sns-icon" href="https://www.instagram.com/levelupgolf.33.41.78/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <!-- YouTube -->
+          <a class="sns-icon" href="https://youtube.com/@levelup8462?si=zKcdH5qUENbvfT07" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <!-- Substack -->
+          <a class="sns-icon" href="https://substack.com/@levelupgolf" target="_blank" rel="noopener noreferrer" aria-label="Substack">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.539 8.242H1.461V5.406h21.078v2.836zM1.461 10.812V24L12 18.11 22.539 24V10.812H1.461zM22.539 0H1.461v2.836h21.078V0z"/></svg>
+          </a>
+          <!-- FiNANCiE -->
+          <a class="sns-icon" href="https://financie.jp/users/levelup" target="_blank" rel="noopener noreferrer" aria-label="FiNANCiE">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 6h2v2h2v2h-2v2h-2v-2H9v-2h2V7z"/></svg>
+          </a>
+        </div>
+
+        <p class="sns-footer-copy">© 2026 LEVEL UP. ALL RIGHTS RESERVED.</p>
+      </footer>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+      // ── ローディングオーバーレイ ──
+      (function () {
+        var frames    = [document.getElementById('ldf0'), document.getElementById('ldf1'), document.getElementById('ldf2')];
+        var overlay   = document.getElementById('loading-overlay');
+        var ballPath  = document.getElementById('ldBallPath');
+        var current   = 0;
+        // 各コマの表示時間(ms)：構える400 / スイング400 / 打った後700 = 計1500ms
+        var durations = [400, 400, 700];
+
+        // 飛球線の初期設定（パス長をJSで取得）
+        var pathLen = ballPath.getTotalLength();
+        ballPath.style.strokeDasharray  = pathLen;
+        ballPath.style.strokeDashoffset = pathLen;
+        ballPath.style.opacity = '0';
+
+        // 飛球線アニメーション（Web Animations API）
+        function triggerBall() {
+          ballPath.getAnimations().forEach(function (a) { a.cancel(); });
+          ballPath.animate([
+            { strokeDashoffset: pathLen, opacity: 0     },
+            { strokeDashoffset: pathLen * 0.86, opacity: 1,   offset: 0.07 },
+            { strokeDashoffset: 0,              opacity: 0.82, offset: 0.80 },
+            { strokeDashoffset: 0,              opacity: 0    }
+          ], { duration: 460, easing: 'ease-out', fill: 'forwards' });
+        }
+
+        // コマ切り替え（カクカク）
+        function cycle() {
+          frames[current].classList.remove('active');
+          current = (current + 1) % frames.length;
+          frames[current].classList.add('active');
+          if (current === 2) triggerBall(); // 打った後でラインを描く
+          setTimeout(cycle, durations[current]);
+        }
+        setTimeout(cycle, durations[0]);
+
+        // 最低3サイクル(3.6s)表示 ＋ ページロード完了 → フェードアウト
+        var minPassed = false;
+        var pgLoaded  = false;
+
+        function tryHide() {
+          if (minPassed && pgLoaded) {
+            overlay.style.opacity = '0';
+            setTimeout(function () { overlay.style.display = 'none'; }, 800);
+          }
+        }
+
+        setTimeout(function () { minPassed = true; tryHide(); }, 4500);
+        window.addEventListener('load', function () { pgLoaded = true; tryHide(); });
+      })();
+    </script>
+    <script>
+      // ── フィーチャー行：スクロール連動フェードイン ──
+      (function () {
+        var rows = document.querySelectorAll('.feature-row');
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15 });
+        rows.forEach(function (row) { observer.observe(row); });
+      })();
+    </script>
+    <script>
+      // ── ヒーロー動画制御 ──
+      (function () {
+        var videos   = Array.prototype.slice.call(document.querySelectorAll('.hero-video'));
+        var dots     = Array.prototype.slice.call(document.querySelectorAll('#heroDots .dot'));
+        var captions = Array.prototype.slice.call(document.querySelectorAll('.hero-caption'));
+        var current  = 0;
+
+        function goTo(index) {
+          // 現在の動画・キャプションを非アクティブに
+          videos[current].pause();
+          videos[current].classList.remove('active');
+          dots[current].classList.remove('active');
+          captions[current].classList.remove('active');
+
+          // 次の動画・キャプションをアクティブに
+          current = index % videos.length;
+          videos[current].classList.add('active');
+          dots[current].classList.add('active');
+          videos[current].currentTime = 0;
+          videos[current].play().catch(function(){});
+          // キャプションはわずかに遅らせてフェードイン
+          setTimeout(function () {
+            captions[current].classList.add('active');
+          }, 80);
+        }
+
+        // 動画が終わったら次へ
+        videos.forEach(function (video, i) {
+          video.addEventListener('ended', function () {
+            goTo((i + 1) % videos.length);
+          });
+        });
+
+        // ドットクリックで手動切り替え（ページ遷移させない）
+        dots.forEach(function (dot) {
+          dot.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            goTo(parseInt(this.getAttribute('data-index'), 10));
+          });
+        });
+
+        // 最初の動画を再生
+        videos[0].play().catch(function () {
+          // autoplayがブロックされた場合は操作待ち
+        });
+      })();
+    </script>
+  </body>
+</html>
